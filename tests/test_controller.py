@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import numpy as np
 
-from robolens.controller import DefaultController, SmoothingController
-from robolens.mock import CubePickEmbodiment, ScriptedPolicy
-from robolens.types import Observation
+from Aegon.controller import DefaultController, SmoothingController
+from Aegon.mock import CubePickEmbodiment, ScriptedPolicy
+from Aegon.types import Observation
 
 
 def _obs(embodiment: CubePickEmbodiment) -> Observation:
-    from robolens.scene import Scene
+    from Aegon.scene import Scene
 
     return embodiment.reset(Scene(id="s", instruction="x"), seed=0)
 

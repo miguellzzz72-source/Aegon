@@ -7,14 +7,14 @@ from pathlib import Path
 
 import pytest
 
-import robolens.logging.rerun_sink as rerun_mod
-from robolens import eval
-from robolens.logging import RerunSink
-from robolens.mock import CubePickEmbodiment, ScriptedPolicy
-from robolens.registry import registered
-from robolens.scene import Scene
-from robolens.scorer import success_at_end
-from robolens.task import Task
+import Aegon.logging.rerun_sink as rerun_mod
+from Aegon import eval
+from Aegon.logging import RerunSink
+from Aegon.mock import CubePickEmbodiment, ScriptedPolicy
+from Aegon.registry import registered
+from Aegon.scene import Scene
+from Aegon.scorer import success_at_end
+from Aegon.task import Task
 
 _RERUN_INSTALLED = importlib.util.find_spec("rerun") is not None
 

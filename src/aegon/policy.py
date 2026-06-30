@@ -1,13 +1,13 @@
-"""The Policy (VLA) interface — one of RoboLens's two swappable inputs.
+"""The Policy (VLA) interface — one of Aegon's two swappable inputs.
 
-A [`Policy`][robolens.policy.Policy] is the "brain": given an
-[`Observation`][robolens.types.Observation]
+A [`Policy`][Aegon.policy.Policy] is the "brain": given an
+[`Observation`][Aegon.types.Observation]
 (plus the scene's instruction), it returns an
-[`ActionChunk`][robolens.types.ActionChunk] to be executed open-loop.
+[`ActionChunk`][Aegon.types.ActionChunk] to be executed open-loop.
 
-The public contract is a runtime-checkable [`Policy`][robolens.policy.Policy] ``Protocol`` so
+The public contract is a runtime-checkable [`Policy`][Aegon.policy.Policy] ``Protocol`` so
 callers
-can wrap existing models without inheriting. [`PolicyBase`][robolens.policy.PolicyBase] is an
+can wrap existing models without inheriting. [`PolicyBase`][Aegon.policy.PolicyBase] is an
 optional
 convenience ABC with sane defaults.
 """
@@ -18,9 +18,9 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Protocol, runtime_checkable
 
-from robolens.scene import Scene
-from robolens.spaces import Box, ObservationSpace
-from robolens.types import ActionChunk, Observation
+from Aegon.scene import Scene
+from Aegon.spaces import Box, ObservationSpace
+from Aegon.types import ActionChunk, Observation
 
 
 @dataclass(frozen=True)

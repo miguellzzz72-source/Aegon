@@ -5,18 +5,18 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from robolens import eval
-from robolens.compat import assert_compatible, check_compatibility
-from robolens.embodiment import EmbodimentInfo
-from robolens.errors import CompatibilityError
-from robolens.mock import CubePickEmbodiment, ScriptedPolicy
-from robolens.mock.policies import _ACTION_SPACE
-from robolens.policy import PolicyConfig, PolicyInfo
-from robolens.scene import Scene, Target
-from robolens.scorer import success_at_end
-from robolens.spaces import ActionSemantics, Box, ObservationSpace
-from robolens.task import Task
-from robolens.types import Action, ActionChunk, Observation
+from Aegon import eval
+from Aegon.compat import assert_compatible, check_compatibility
+from Aegon.embodiment import EmbodimentInfo
+from Aegon.errors import CompatibilityError
+from Aegon.mock import CubePickEmbodiment, ScriptedPolicy
+from Aegon.mock.policies import _ACTION_SPACE
+from Aegon.policy import PolicyConfig, PolicyInfo
+from Aegon.scene import Scene, Target
+from Aegon.scorer import success_at_end
+from Aegon.spaces import ActionSemantics, Box, ObservationSpace
+from Aegon.task import Task
+from Aegon.types import Action, ActionChunk, Observation
 
 
 class _StubPolicy:

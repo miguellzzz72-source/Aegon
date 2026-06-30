@@ -10,9 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
 if TYPE_CHECKING:
-    from robolens.log import EvalLog, EvalSpec
-    from robolens.rollout import TrialRecord
-    from robolens.types import Action, Observation, StepResult
+    from Aegon.log import EvalLog, EvalSpec
+    from Aegon.rollout import TrialRecord
+    from Aegon.types import Action, Observation, StepResult
 
 
 @runtime_checkable

@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an idea for RoboLens
+about: Suggest an idea for Aegon
 title: "[feature] "
 labels: enhancement
 ---

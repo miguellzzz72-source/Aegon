@@ -1,72 +1,72 @@
 # API reference
 
 Generated automatically from the source docstrings. The public,
-stability-guaranteed surface is everything exported by `robolens.__all__`
+stability-guaranteed surface is everything exported by `Aegon.__all__`
 (`eval`, `eval_set`, `read_eval_log`, `EvalLog` and the other log dataclasses);
 the sections below document the full framework.
 
 ## Core types & spaces
 
-::: robolens.types
+::: Aegon.types
 
-::: robolens.spaces
+::: Aegon.spaces
 
 ## Policy & embodiment
 
-::: robolens.policy
+::: Aegon.policy
 
-::: robolens.embodiment
+::: Aegon.embodiment
 
 ## Tasks & scenes
 
-::: robolens.scene
+::: Aegon.scene
 
-::: robolens.task
+::: Aegon.task
 
 ## Scoring
 
-::: robolens.scorer
+::: Aegon.scorer
 
 ## Rollout, controllers & safety
 
-::: robolens.rollout
+::: Aegon.rollout
 
-::: robolens.controller
+::: Aegon.controller
 
-::: robolens.approver
+::: Aegon.approver
 
-::: robolens.frames
+::: Aegon.frames
 
-::: robolens.transcript
+::: Aegon.transcript
 
 ## Compatibility & errors
 
-::: robolens.compat
+::: Aegon.compat
 
-::: robolens.errors
+::: Aegon.errors
 
 ## Evaluation & logs
 
-::: robolens.eval
+::: Aegon.eval
 
-::: robolens.log
+::: Aegon.log
 
 ## Logging sinks
 
-::: robolens.logging.sink
+::: Aegon.logging.sink
 
-::: robolens.logging.json_log
+::: Aegon.logging.json_log
 
-::: robolens.logging.rerun_sink
+::: Aegon.logging.rerun_sink
 
 ## Registry & CLI
 
-::: robolens.registry
+::: Aegon.registry
 
-::: robolens.cli
+::: Aegon.cli
 
 ## Mock world
 
-::: robolens.mock.cubepick
+::: Aegon.mock.cubepick
 
-::: robolens.mock.policies
+::: Aegon.mock.policies

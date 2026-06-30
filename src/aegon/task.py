@@ -1,7 +1,7 @@
 """The Task — an embodiment-agnostic benchmark definition.
 
 Mirrors Inspect AI's ``Task = dataset + scorer + epochs/reducer``, adapted for
-robotics: the dataset is a sequence of [`Scene`][robolens.scene.Scene] initial
+robotics: the dataset is a sequence of [`Scene`][Aegon.scene.Scene] initial
 conditions and the rollout horizon (``max_steps``) and control rate live here.
 """
 
@@ -11,8 +11,8 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
-from robolens.scene import Scene
-from robolens.scorer import Scorer
+from Aegon.scene import Scene
+from Aegon.scorer import Scorer
 
 
 @dataclass(frozen=True)

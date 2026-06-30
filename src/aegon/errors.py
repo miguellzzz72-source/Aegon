@@ -1,15 +1,15 @@
-"""RoboLens error taxonomy.
+"""Aegon error taxonomy.
 
 The split below resolves the "fail fast vs never-crash-overnight" tension:
 
-- [`ConfigError`][robolens.errors.ConfigError] /
-[`CompatibilityError`][robolens.errors.CompatibilityError] are raised *before* any
+- [`ConfigError`][Aegon.errors.ConfigError] /
+[`CompatibilityError`][Aegon.errors.CompatibilityError] are raised *before* any
   rollout — bad configuration should fail loudly and immediately.
-- [`PolicyError`][robolens.errors.PolicyError] is recorded as a failed trial; whether it aborts the
-eval
+- [`PolicyError`][Aegon.errors.PolicyError] is recorded as a failed trial; whether it
+aborts the eval
   is governed by ``fail_on_error`` (Inspect semantics).
-- [`EmbodimentFault`][robolens.errors.EmbodimentFault] and
-[`SafetyAbort`][robolens.errors.SafetyAbort] *always* halt the eval
+- [`EmbodimentFault`][Aegon.errors.EmbodimentFault] and
+[`SafetyAbort`][Aegon.errors.SafetyAbort] *always* halt the eval
   regardless of ``fail_on_error`` — a faulted or unsafe robot must never
   auto-advance to the next scene unattended.
 """
@@ -17,25 +17,25 @@ eval
 from __future__ import annotations
 
 
-class RoboLensError(Exception):
-    """Base class for all RoboLens errors."""
+class AegonRobotsError(Exception):
+    """Base class for all Aegon errors."""
 
 
-class ConfigError(RoboLensError):
+class ConfigError(AegonRobotsError):
     """Invalid task / policy / embodiment configuration. Fail fast."""
 
 
-class CompatibilityError(RoboLensError):
+class CompatibilityError(AegonRobotsError):
     """A policy and embodiment are not compatible. Fail fast, before any rollout."""
 
 
-class PolicyError(RoboLensError):
+class PolicyError(AegonRobotsError):
     """The policy raised during inference. Recorded as a failed trial."""
 
 
-class EmbodimentFault(RoboLensError):
+class EmbodimentFault(AegonRobotsError):
     """The embodiment/robot faulted. Always halts the eval and requires a human."""
 
 
-class SafetyAbort(RoboLensError):
+class SafetyAbort(AegonRobotsError):
     """An approver vetoed an action / e-stop. Always halts the eval."""

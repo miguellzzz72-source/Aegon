@@ -1,23 +1,23 @@
 """Register the in-tree builtin components with the registry.
 
-Imported lazily by [`robolens.registry`][robolens.registry] on first lookup, so importing
-``robolens`` stays cheap and free of import cycles.
+Imported lazily by [`Aegon.registry`][Aegon.registry] on first lookup, so importing
+``Aegon`` stays cheap and free of import cycles.
 """
 
 from __future__ import annotations
 
-from robolens.logging import JsonLogSink, RerunSink
-from robolens.mock import CubePickEmbodiment, NoopPolicy, RandomPolicy, ScriptedPolicy
-from robolens.registry import embodiment, policy, scorer, sink, task
-from robolens.scene import Scene
-from robolens.scorer import (
+from Aegon.logging import JsonLogSink, RerunSink
+from Aegon.mock import CubePickEmbodiment, NoopPolicy, RandomPolicy, ScriptedPolicy
+from Aegon.registry import embodiment, policy, scorer, sink, task
+from Aegon.scene import Scene
+from Aegon.scorer import (
     episode_length,
     min_distance_to_goal,
     operator_scorer,
     reached_goal_state,
     success_at_end,
 )
-from robolens.task import Task
+from Aegon.task import Task
 
 # Embodiments
 embodiment("cubepick")(CubePickEmbodiment)

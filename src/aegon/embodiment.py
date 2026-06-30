@@ -1,6 +1,6 @@
-"""The Embodiment interface — RoboLens's second swappable input.
+"""The Embodiment interface — Aegon's second swappable input.
 
-An [`Embodiment`][robolens.embodiment.Embodiment] is the "body + world": a real robot or a
+An [`Embodiment`][Aegon.embodiment.Embodiment] is the "body + world": a real robot or a
 simulator. It
 produces observations, executes actions, and owns the action/observation spaces,
 the native control rate, and reset/safety machinery.
@@ -20,9 +20,9 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Protocol, runtime_checkable
 
-from robolens.scene import Scene
-from robolens.spaces import Box, ObservationSpace
-from robolens.types import Action, Observation, StepResult
+from Aegon.scene import Scene
+from Aegon.spaces import Box, ObservationSpace
+from Aegon.types import Action, Observation, StepResult
 
 # Opt-in capability flags an embodiment may advertise.
 Capability = str

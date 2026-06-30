@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from robolens import EvalLog, eval, read_eval_log
-from robolens.logging import JsonLogSink
-from robolens.mock import CubePickEmbodiment, RandomPolicy, ScriptedPolicy
-from robolens.scene import Scene
-from robolens.scorer import success_at_end
-from robolens.task import Task
+from Aegon import EvalLog, eval, read_eval_log
+from Aegon.logging import JsonLogSink
+from Aegon.mock import CubePickEmbodiment, RandomPolicy, ScriptedPolicy
+from Aegon.scene import Scene
+from Aegon.scorer import success_at_end
+from Aegon.task import Task
 
 
 def _cubepick_task() -> Task:
