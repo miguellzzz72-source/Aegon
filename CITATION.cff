@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Aegon Robots: The open-source evaluation framework for physical AI"
+authors:
+  - name: "Aegon"
+type: software
+license: MIT
+repository-code: "https://github.com/miguellzzz72-source/Aegon"
+url: "https://Aegon.github.io/aegon-robots/"
+version: "0.3.0"
