@@ -3,8 +3,8 @@
 ## Install
 
 ```bash
-pip install Aegon            # core (numpy only)
-pip install "Aegon[rerun]"   # + Rerun visualization
+pip install aegon-robots            # core (numpy only)
+pip install "aegon-robots[rerun]"   # + Rerun visualization
 ```
 
 For development, use [uv](https://github.com/astral-sh/uv):
@@ -20,11 +20,11 @@ The dependency-free `CubePick` mock world lets you exercise the whole stack with
 no hardware or simulator:
 
 ```python
-from Aegon import eval
-from Aegon.mock import CubePickEmbodiment, ScriptedPolicy
-from Aegon.scene import Scene
-from Aegon.scorer import success_at_end
-from Aegon.task import Task
+from aegon_robots import eval
+from aegon_robots.mock import CubePickEmbodiment, ScriptedPolicy
+from aegon_robots.scene import Scene
+from aegon_robots.scorer import success_at_end
+from aegon_robots.task import Task
 
 task = Task(
     name="cubepick-reach",
@@ -38,7 +38,7 @@ print(log.status)                    # "success"
 print(log.results.metrics)           # {"success_at_end": 1.0}
 ```
 
-`eval()` returns a list of [`EvalLog`][Aegon.log.EvalLog] (one per task, mirroring
+`eval()` returns a list of [`EvalLog`][aegon_robots.log.EvalLog] (one per task, mirroring
 Inspect AI). Each log is immutable, schema-versioned, and written to `log_dir`.
 
 ## Use registry names
@@ -47,7 +47,7 @@ Inspect AI). Each log is immutable, schema-versioned, and written to `log_dir`.
 mechanism the CLI uses:
 
 ```python
-from Aegon import eval
+from aegon_robots import eval
 
 (log,) = eval("cubepick-reach", "scripted", "cubepick")
 ```
@@ -55,11 +55,11 @@ from Aegon import eval
 ## From the command line
 
 ```bash
-Aegon list                                          # all registered components
-Aegon list policies                                 # just policies
-Aegon run --task cubepick-reach --policy scripted --embodiment cubepick
-Aegon run --task cubepick-reach --policy scripted --embodiment cubepick -P chunk_size=6
-Aegon inspect logs/cubepick-reach_*.json            # print a saved log
+aegon-robots list                                          # all registered components
+aegon-robots list policies                                 # just policies
+aegon-robots run --task cubepick-reach --policy scripted --embodiment cubepick
+aegon-robots run --task cubepick-reach --policy scripted --embodiment cubepick -P chunk_size=6
+aegon-robots inspect logs/cubepick-reach_*.json            # print a saved log
 ```
 
 ## Next steps

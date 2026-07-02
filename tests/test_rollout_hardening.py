@@ -7,20 +7,20 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from Aegon import eval
-from Aegon.approver import AutoApprover, ClampApprover
-from Aegon.controller import DefaultController
-from Aegon.errors import EmbodimentFault, PolicyError, SafetyAbort
-from Aegon.frames import FrameStore
-from Aegon.logging.sink import NullSink
-from Aegon.mock import CubePickEmbodiment, ScriptedPolicy
-from Aegon.policy import PolicyConfig, PolicyInfo
-from Aegon.rollout import derive_seed, rollout
-from Aegon.scene import Scene
-from Aegon.scorer import success_at_end
-from Aegon.spaces import ActionSemantics, Box
-from Aegon.task import Task
-from Aegon.types import Action, ActionChunk, Observation
+from aegon_robots import eval
+from aegon_robots.approver import AutoApprover, ClampApprover
+from aegon_robots.controller import DefaultController
+from aegon_robots.errors import EmbodimentFault, PolicyError, SafetyAbort
+from aegon_robots.frames import FrameStore
+from aegon_robots.logging.sink import NullSink
+from aegon_robots.mock import CubePickEmbodiment, ScriptedPolicy
+from aegon_robots.policy import PolicyConfig, PolicyInfo
+from aegon_robots.rollout import derive_seed, rollout
+from aegon_robots.scene import Scene
+from aegon_robots.scorer import success_at_end
+from aegon_robots.spaces import ActionSemantics, Box
+from aegon_robots.task import Task
+from aegon_robots.types import Action, ActionChunk, Observation
 
 _SCENE = Scene(id="s", instruction="reach", init_seed=0)
 _BOX = Box(shape=(2,), semantics=ActionSemantics(control_mode="eef_delta_pos", frame="world"))

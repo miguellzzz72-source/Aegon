@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🤖 Aegon
+# 🤖 Aegon Robots
 
 ### The [Inspect AI](https://inspect.aisi.org.uk/) for robotics
 
@@ -11,16 +11,16 @@ embodiment — a real robot or a simulator — with reproducible logs and first-
 [Rerun](https://github.com/rerun-io/rerun) visualization.
 
 [![CI](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml/badge.svg)](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml)
-[![Docs](https://github.com/miguellzzz72-source/Aegon/actions/workflows/docs.yml/badge.svg)](https://Aegon.github.io/Aegon/)
+[![Docs](https://github.com/miguellzzz72-source/Aegon/actions/workflows/docs.yml/badge.svg)](https://Aegon.github.io/aegon-robots/)
 [![Python](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)](https://github.com/miguellzzz72-source/Aegon)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Typed](https://img.shields.io/badge/typed-mypy%20strict-blue)](https://github.com/miguellzzz72-source/Aegon)
 [![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml)
 
-[**Documentation**](https://Aegon.github.io/Aegon/) ·
-[Quickstart](https://Aegon.github.io/Aegon/guide/quickstart.html) ·
-[Concepts](https://Aegon.github.io/Aegon/guide/concepts.html) ·
-[For LLMs](https://Aegon.github.io/Aegon/llms.txt)
+[**Documentation**](https://Aegon.github.io/aegon-robots/) ·
+[Quickstart](https://Aegon.github.io/aegon-robots/guide/quickstart.html) ·
+[Concepts](https://Aegon.github.io/aegon-robots/guide/concepts.html) ·
+[For LLMs](https://Aegon.github.io/aegon-robots/llms.txt)
 
 </div>
 
@@ -29,7 +29,7 @@ embodiment — a real robot or a simulator — with reproducible logs and first-
 ## One framework, two swappable inputs
 
 LLM evaluations have a single swappable input: the model. **Robotics evaluations
-have two** — and Aegon makes both first-class and orthogonal:
+have two** — and Aegon Robots makes both first-class and orthogonal:
 
 | | |
 |---|---|
@@ -38,14 +38,14 @@ have two** — and Aegon makes both first-class and orthogonal:
 
 A **`Task`** — a dataset of `Scene`s (initial conditions, instructions, success
 targets) plus scorers — is defined *independently* of both. Before any rollout,
-Aegon checks the `(policy, embodiment)` pair is **compatible** (action/observation
+Aegon Robots checks the `(policy, embodiment)` pair is **compatible** (action/observation
 spaces, semantics, control rate, scene realizability) and fails fast if not.
 
 ## Install
 
 ```bash
-pip install Aegon            # core (numpy only)
-pip install "Aegon[rerun]"   # + Rerun visualization
+pip install aegon-robots            # core (numpy only)
+pip install "aegon-robots[rerun]"   # + Rerun visualization
 ```
 
 ## Quickstart
@@ -54,11 +54,11 @@ No hardware or simulator needed — the dependency-free `CubePick` mock world
 exercises the whole stack:
 
 ```python
-from Aegon import eval
-from Aegon.mock import CubePickEmbodiment, ScriptedPolicy
-from Aegon.scene import Scene
-from Aegon.scorer import success_at_end
-from Aegon.task import Task
+from aegon_robots import eval
+from aegon_robots.mock import CubePickEmbodiment, ScriptedPolicy
+from aegon_robots.scene import Scene
+from aegon_robots.scorer import success_at_end
+from aegon_robots.task import Task
 
 task = Task(
     name="cubepick-reach",
@@ -75,12 +75,12 @@ print(log.status, log.results.metrics)   # success {'success_at_end': 1.0}
 …or from the command line (components resolve from a registry):
 
 ```bash
-Aegon list                                          # registered components
-Aegon run --task cubepick-reach --policy scripted --embodiment cubepick
-Aegon inspect logs/cubepick-reach_*.json            # results table
+aegon-robots list                                          # registered components
+aegon-robots run --task cubepick-reach --policy scripted --embodiment cubepick
+aegon-robots inspect logs/cubepick-reach_*.json            # results table
 ```
 
-## Why Aegon
+## Why Aegon Robots
 
 - 🌍 **Real-world first.** Interfaces assume real-robot reality — human-in-the-loop
   reset, no privileged success oracle, wall-clock control rate. Simulators just
@@ -94,17 +94,17 @@ Aegon inspect logs/cubepick-reach_*.json            # results table
   from "halt and require a human", so a faulted robot never auto-advances overnight.
 - 🎞️ **Rerun visualization.** Stream camera images, 3D poses, joint/action
   time-series, and success markers to a `.rrd` recording.
-- 🧩 **Pluggable.** Ship `Aegon-maniskill` or `Aegon-openvla` as separate
-  packages — entry points make them appear in `Aegon list` automatically.
+- 🧩 **Pluggable.** Ship `aegon-robots-maniskill` or `aegon-robots-openvla` as separate
+  packages — entry points make them appear in `aegon-robots list` automatically.
 - ⚙️ **VLA-native.** Action chunking, open-loop execution, and ACT/ALOHA temporal
   ensembling are built in, with action *semantics* (control mode, rotation
   representation, gripper, frame) that make compatibility and ensembling correct.
 
 ## How it maps to Inspect AI
 
-If you know [Inspect AI](https://inspect.aisi.org.uk/), you already know Aegon.
+If you know [Inspect AI](https://inspect.aisi.org.uk/), you already know Aegon Robots.
 
-| Inspect AI | Aegon |
+| Inspect AI | Aegon Robots |
 |---|---|
 | `Model` | `Policy` (VLA) **+** `Embodiment` *(two inputs)* |
 | `Task = dataset + solver + scorer` | `Task = scenes + controller + scorer` |
@@ -120,9 +120,9 @@ separate plugin packages.
 ## Documentation
 
 Full guides and an auto-generated API reference live at
-**[Aegon.github.io/Aegon](https://Aegon.github.io/Aegon/)**.
-LLM-friendly versions: [`llms.txt`](https://Aegon.github.io/Aegon/llms.txt)
-and [`llms-full.txt`](https://Aegon.github.io/Aegon/llms-full.txt).
+**[Aegon.github.io/aegon-robots](https://Aegon.github.io/aegon-robots/)**.
+LLM-friendly versions: [`llms.txt`](https://Aegon.github.io/aegon-robots/llms.txt)
+and [`llms-full.txt`](https://Aegon.github.io/aegon-robots/llms-full.txt).
 
 ## Development
 

@@ -5,14 +5,14 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from Aegon import eval
-from Aegon.controller import EnsemblingController
-from Aegon.mock import CubePickEmbodiment, ScriptedPolicy
-from Aegon.scene import Scene
-from Aegon.scorer import success_at_end
-from Aegon.spaces import ActionSemantics, Box
-from Aegon.task import Task
-from Aegon.types import Action, ActionChunk, Observation
+from aegon_robots import eval
+from aegon_robots.controller import EnsemblingController
+from aegon_robots.mock import CubePickEmbodiment, ScriptedPolicy
+from aegon_robots.scene import Scene
+from aegon_robots.scorer import success_at_end
+from aegon_robots.spaces import ActionSemantics, Box
+from aegon_robots.task import Task
+from aegon_robots.types import Action, ActionChunk, Observation
 
 _DELTA_SPACE = Box(shape=(2,), semantics=ActionSemantics(control_mode="eef_delta_pos"))
 
@@ -86,7 +86,7 @@ def test_rejects_unaverageable_semantics() -> None:
 
 
 def test_warns_when_semantics_missing(monkeypatch: pytest.MonkeyPatch) -> None:
-    import Aegon.controller as ctrl_mod
+    import aegon_robots.controller as ctrl_mod
 
     monkeypatch.setattr(ctrl_mod, "_ENSEMBLE_WARNED", False)
     with pytest.warns(RuntimeWarning, match="no semantics"):

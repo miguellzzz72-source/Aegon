@@ -7,14 +7,14 @@ from pathlib import Path
 
 import pytest
 
-import Aegon.logging.rerun_sink as rerun_mod
-from Aegon import eval
-from Aegon.logging import RerunSink
-from Aegon.mock import CubePickEmbodiment, ScriptedPolicy
-from Aegon.registry import registered
-from Aegon.scene import Scene
-from Aegon.scorer import success_at_end
-from Aegon.task import Task
+import aegon_robots.logging.rerun_sink as rerun_mod
+from aegon_robots import eval
+from aegon_robots.logging import RerunSink
+from aegon_robots.mock import CubePickEmbodiment, ScriptedPolicy
+from aegon_robots.registry import registered
+from aegon_robots.scene import Scene
+from aegon_robots.scorer import success_at_end
+from aegon_robots.task import Task
 
 _RERUN_INSTALLED = importlib.util.find_spec("rerun") is not None
 

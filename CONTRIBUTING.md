@@ -1,6 +1,6 @@
-# Contributing to Aegon
+# Contributing to Aegon Robots
 
-Thanks for your interest in improving Aegon — the evaluation framework for
+Thanks for your interest in improving Aegon Robots — the evaluation framework for
 physical AI. This guide covers how to get set up and what we expect from a change.
 
 ## Scope
@@ -87,7 +87,7 @@ The docs site is built with [MkDocs](https://www.mkdocs.org/) +
 [Material](https://squidfunk.github.io/mkdocs-material/) +
 [mkdocstrings](https://mkdocstrings.github.io/) — the API reference is generated
 from docstrings, so keep them accurate. Cross-reference other symbols with
-mkdocstrings autorefs: `` [`Observation`][Aegon.types.Observation] ``.
+mkdocstrings autorefs: `` [`Observation`][aegon_robots.types.Observation] ``.
 
 ```bash
 uv pip install -e ".[docs]"
@@ -103,15 +103,15 @@ Register your component(s) by publishing entry points in your package's
 `pyproject.toml`:
 
 ```toml
-[project.entry-points."Aegon.embodiments"]
-maniskill = "Aegon_maniskill:ManiSkillEmbodiment"
+[project.entry-points."aegon_robots.embodiments"]
+maniskill = "aegon_robots_maniskill:ManiSkillEmbodiment"
 
-[project.entry-points."Aegon.policies"]
-openvla = "Aegon_openvla:OpenVLAPolicy"
+[project.entry-points."aegon_robots.policies"]
+openvla = "aegon_robots_openvla:OpenVLAPolicy"
 ```
 
-Groups: `Aegon.tasks`, `Aegon.policies`, `Aegon.embodiments`,
-`Aegon.scorers`, `Aegon.sinks`. They will then appear in `Aegon list`
+Groups: `aegon_robots.tasks`, `aegon_robots.policies`, `aegon_robots.embodiments`,
+`aegon_robots.scorers`, `aegon_robots.sinks`. They will then appear in `aegon-robots list`
 and resolve by name in `eval()` / the CLI.
 
 ## Submitting changes

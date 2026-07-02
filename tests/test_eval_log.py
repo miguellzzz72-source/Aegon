@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from Aegon import eval_set, read_eval_log
-from Aegon.log import (
+from aegon_robots import eval_set, read_eval_log
+from aegon_robots.log import (
     SCHEMA_VERSION,
     EvalLog,
     EvalResults,
@@ -16,10 +16,10 @@ from Aegon.log import (
     EvalStats,
     SceneResult,
 )
-from Aegon.mock import CubePickEmbodiment, ScriptedPolicy
-from Aegon.scene import Scene
-from Aegon.scorer import success_at_end
-from Aegon.task import Task
+from aegon_robots.mock import CubePickEmbodiment, ScriptedPolicy
+from aegon_robots.scene import Scene
+from aegon_robots.scorer import success_at_end
+from aegon_robots.task import Task
 
 
 def _golden_log() -> EvalLog:
@@ -31,7 +31,7 @@ def _golden_log() -> EvalLog:
             policy="scripted",
             embodiment="cubepick",
             created="2026-06-26T00:00:00+00:00",
-            Aegon_version="0.0.0",
+            aegon_robots_version="0.0.0",
             git_commit="deadbeef",
             seed=0,
         ),
@@ -71,7 +71,7 @@ def test_unsupported_schema_version_rejected() -> None:
 
 
 def test_atomic_write_leaves_no_tmp(tmp_path: Path) -> None:
-    from Aegon import eval
+    from aegon_robots import eval
 
     task = Task(
         name="demo",
@@ -85,7 +85,7 @@ def test_atomic_write_leaves_no_tmp(tmp_path: Path) -> None:
 
 
 def test_store_frames_writes_side_cars(tmp_path: Path) -> None:
-    from Aegon import eval
+    from aegon_robots import eval
 
     task = Task(
         name="demo",

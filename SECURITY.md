@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Aegon is pre-1.0 and under active development. Security fixes are applied to
+Aegon Robots is pre-1.0 and under active development. Security fixes are applied to
 the latest released version on a best-effort basis.
 
 ## Reporting a vulnerability
@@ -17,7 +17,7 @@ once a fix is released.
 
 ## Safety note
 
-Aegon can command physical robots. The framework provides an error taxonomy
+Aegon Robots can command physical robots. The framework provides an error taxonomy
 and an approver safety gate, but **operators are responsible for hardware
 safety** — workspace limits, e-stops, and supervision during real-world runs.
 Treat any policy as untrusted until validated in simulation.
