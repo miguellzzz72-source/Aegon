@@ -150,5 +150,5 @@ If you know [Inspect AI](https://inspect.aisi.org.uk/), you already know Aegon R
 | `eval()` → `EvalLog` | `eval()` → `EvalLog` |
 | `@task`/`@solver`/`@scorer` + registry | `@task`/`@policy`/`@embodiment`/`@scorer` + entry points |
 
-For LLMs: [`llms.txt`](https://Aegon.github.io/aegon-robots/llms.txt) ·
-[`llms-full.txt`](https://Aegon.github.io/aegon-robots/llms-full.txt).
+For LLMs: [`llms.txt`](https://aegonrobots.org/llms.txt) ·
+[`llms-full.txt`](https://aegonrobots.org/llms-full.txt).

@@ -11,16 +11,16 @@ embodiment — a real robot or a simulator — with reproducible logs and first-
 [Rerun](https://github.com/rerun-io/rerun) visualization.
 
 [![CI](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml/badge.svg)](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml)
-[![Docs](https://github.com/miguellzzz72-source/Aegon/actions/workflows/docs.yml/badge.svg)](https://Aegon.github.io/aegon-robots/)
+[![Docs](https://github.com/miguellzzz72-source/Aegon/actions/workflows/docs.yml/badge.svg)](https://aegonrobots.org/)
 [![Python](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)](https://github.com/miguellzzz72-source/Aegon)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Typed](https://img.shields.io/badge/typed-mypy%20strict-blue)](https://github.com/miguellzzz72-source/Aegon)
 [![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml)
 
-[**Documentation**](https://Aegon.github.io/aegon-robots/) ·
-[Quickstart](https://Aegon.github.io/aegon-robots/guide/quickstart.html) ·
-[Concepts](https://Aegon.github.io/aegon-robots/guide/concepts.html) ·
-[For LLMs](https://Aegon.github.io/aegon-robots/llms.txt)
+[**Documentation**](https://aegonrobots.org/) ·
+[Quickstart](https://aegonrobots.org/guide/quickstart.html) ·
+[Concepts](https://aegonrobots.org/guide/concepts.html) ·
+[For LLMs](https://aegonrobots.org/llms.txt)
 
 </div>
 
@@ -120,9 +120,9 @@ separate plugin packages.
 ## Documentation
 
 Full guides and an auto-generated API reference live at
-**[Aegon.github.io/aegon-robots](https://Aegon.github.io/aegon-robots/)**.
-LLM-friendly versions: [`llms.txt`](https://Aegon.github.io/aegon-robots/llms.txt)
-and [`llms-full.txt`](https://Aegon.github.io/aegon-robots/llms-full.txt).
+**[aegonrobots.org](https://aegonrobots.org/)**.
+LLM-friendly versions: [`llms.txt`](https://aegonrobots.org/llms.txt)
+and [`llms-full.txt`](https://aegonrobots.org/llms-full.txt).
 
 ## Development
 
