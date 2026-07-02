@@ -7,7 +7,7 @@ import dataclasses
 import numpy as np
 import pytest
 
-from Aegon.spaces import (
+from aegon_robots.spaces import (
     ActionSemantics,
     Box,
     CameraSpec,
@@ -15,7 +15,7 @@ from Aegon.spaces import (
     StateField,
     StateSpec,
 )
-from Aegon.types import Action, ActionChunk, Observation, StepResult
+from aegon_robots.types import Action, ActionChunk, Observation, StepResult
 
 
 def test_core_types_are_frozen() -> None:

@@ -9,13 +9,13 @@ All notable changes to this project are documented here. The format is based on
 
 ### Added
 
-- **Widened the public API for plugin authors.** `Aegon.__all__` now exports
+- **Widened the public API for plugin authors.** `aegon_robots.__all__` now exports
   the authoring primitives directly — `Task`/`Epochs`, `Scene`/`Target`,
   `Scorer`/`Score` and the builtin scorers, `Policy`/`PolicyBase`/`PolicyInfo`/
   `PolicyConfig`, `Embodiment`/`EmbodimentBase`/`EmbodimentInfo`, the
   `types`/`spaces` dataclasses, `TrialRecord`, and the `@task`/`@policy`/
   `@embodiment`/`@scorer`/`@sink` registry decorators plus `registered`/`resolve`.
-  Out-of-tree benchmarks (e.g. KitchenBench) and adapters can now `from Aegon
+  Out-of-tree benchmarks (e.g. KitchenBench) and adapters can now `from aegon_robots
   import Task, Scene, task, ...` against a stable surface.
 
 - **Core framework foundation.** The two-input model for robotics evals:
@@ -43,7 +43,7 @@ All notable changes to this project are documented here. The format is based on
   discovery so out-of-tree backends register without being imported.
 - **Logging sinks:** canonical `JsonLogSink`; optional, lazily-imported
   `RerunSink` for [Rerun](https://github.com/rerun-io/rerun) visualization.
-- **CLI:** `Aegon list`, `Aegon run`, and `Aegon inspect <log>`.
+- **CLI:** `aegon-robots list`, `aegon-robots run`, and `aegon-robots inspect <log>`.
 - **String resolution:** `eval()`/`eval_set()` accept registry names
   (`eval("cubepick-reach", "scripted", "cubepick")`) in addition to objects.
 - Dependency-free `CubePick` mock world and scripted/random/noop policies.

@@ -1,37 +1,37 @@
 # Command-line interface
 
-The `Aegon` CLI wraps the registry and [`eval`][Aegon.eval.eval].
+The `aegon_robots` CLI wraps the registry and [`eval`][aegon_robots.eval.eval].
 
-## `Aegon list`
+## `aegon-robots list`
 
 Show registered components (builtins + installed plugins):
 
 ```bash
-Aegon list                 # all kinds
-Aegon list policies        # just one kind
-Aegon list embodiments
+aegon-robots list                 # all kinds
+aegon-robots list policies        # just one kind
+aegon-robots list embodiments
 ```
 
-## `Aegon run`
+## `aegon-robots run`
 
 Resolve a task/policy/embodiment from the registry and run an eval. Pass
 constructor arguments with `-T` (task), `-P` (policy), and `-E` (embodiment) as
 `key=value` (parsed as bool/int/float/None/str):
 
 ```bash
-Aegon run --task cubepick-reach --policy scripted --embodiment cubepick
-Aegon run --task cubepick-reach -T num_scenes=10 --policy scripted -P chunk_size=8 \
+aegon-robots run --task cubepick-reach --policy scripted --embodiment cubepick
+aegon-robots run --task cubepick-reach -T num_scenes=10 --policy scripted -P chunk_size=8 \
              --embodiment cubepick --log-dir logs --seed 0
 ```
 
 The exit code is `0` on a successful eval, `1` otherwise.
 
-## `Aegon inspect`
+## `aegon-robots inspect`
 
-Print a summary of a saved [`EvalLog`][Aegon.log.EvalLog]:
+Print a summary of a saved [`EvalLog`][aegon_robots.log.EvalLog]:
 
 ```bash
-Aegon inspect logs/cubepick-reach_xxxx.json
+aegon-robots inspect logs/cubepick-reach_xxxx.json
 ```
 
 ```text
@@ -47,8 +47,8 @@ scenes:
   ...
 ```
 
-## `Aegon --version`
+## `aegon-robots --version`
 
 ```bash
-Aegon --version
+aegon-robots --version
 ```

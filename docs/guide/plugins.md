@@ -1,14 +1,14 @@
 # Plugins & the registry
 
-Aegon components register by name and resolve from strings — the mechanism the
+Aegon Robots components register by name and resolve from strings — the mechanism the
 CLI and `eval("...", "...", "...")` use. In-tree builtins register via decorators;
 out-of-tree packages publish **entry points**, so an installed plugin appears in
-`Aegon list` without being imported first.
+`aegon-robots list` without being imported first.
 
 ## Decorators
 
 ```python
-from Aegon.registry import embodiment, policy, scorer, task
+from aegon_robots.registry import embodiment, policy, scorer, task
 
 @policy("my-vla")
 class MyVLA: ...
@@ -26,7 +26,7 @@ def my_bench(): ...
 ## Resolving
 
 ```python
-from Aegon.registry import registered, resolve
+from aegon_robots.registry import registered, resolve
 
 registered("policy")          # {"scripted": ..., "random": ..., "my-vla": ...}
 policy = resolve("policy", "my-vla", checkpoint="...")   # constructor kwargs forwarded
@@ -37,16 +37,16 @@ policy = resolve("policy", "my-vla", checkpoint="...")   # constructor kwargs fo
 Publish entry points from your package's `pyproject.toml`:
 
 ```toml
-[project.entry-points."Aegon.embodiments"]
-maniskill = "Aegon_maniskill:ManiSkillEmbodiment"
+[project.entry-points."aegon_robots.embodiments"]
+maniskill = "aegon_robots_maniskill:ManiSkillEmbodiment"
 
-[project.entry-points."Aegon.policies"]
-openvla = "Aegon_openvla:OpenVLAPolicy"
+[project.entry-points."aegon_robots.policies"]
+openvla = "aegon_robots_openvla:OpenVLAPolicy"
 ```
 
-Groups: `Aegon.tasks`, `Aegon.policies`, `Aegon.embodiments`,
-`Aegon.scorers`, `Aegon.sinks`. After `pip install Aegon-maniskill`, it
-shows up in `Aegon list` and resolves by name in `eval()` and the CLI.
+Groups: `aegon_robots.tasks`, `aegon_robots.policies`, `aegon_robots.embodiments`,
+`aegon_robots.scorers`, `aegon_robots.sinks`. After `pip install aegon-robots-maniskill`, it
+shows up in `aegon-robots list` and resolves by name in `eval()` and the CLI.
 
 This is how the ecosystem stays decoupled: this repository is the **framework**;
 specific simulators, VLA weights, and benchmarks live in their own packages.

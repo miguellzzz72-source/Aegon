@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an idea for Aegon
+about: Suggest an idea for Aegon Robots
 title: "[feature] "
 labels: enhancement
 ---

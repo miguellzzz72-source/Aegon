@@ -1,13 +1,13 @@
 """Guard the public API surface against accidental growth/shrinkage.
 
 If you intend to change the public API, update ``EXPECTED`` here and note it in
-the changelog. Everything not in ``Aegon.__all__`` (or prefixed ``_``) is
+the changelog. Everything not in ``aegon_robots.__all__`` (or prefixed ``_``) is
 private and carries no stability guarantee.
 """
 
 from __future__ import annotations
 
-import Aegon
+import aegon_robots
 
 EXPECTED = {
     # evaluation + logs
@@ -65,11 +65,11 @@ EXPECTED = {
 
 
 def test_public_api_snapshot() -> None:
-    assert set(Aegon.__all__) == EXPECTED
+    assert set(aegon_robots.__all__) == EXPECTED
     # __all__ must have no duplicates.
-    assert len(Aegon.__all__) == len(set(Aegon.__all__))
+    assert len(aegon_robots.__all__) == len(set(aegon_robots.__all__))
 
 
 def test_public_names_are_importable() -> None:
-    for name in Aegon.__all__:
-        assert hasattr(Aegon, name), f"{name} declared in __all__ but missing"
+    for name in aegon_robots.__all__:
+        assert hasattr(aegon_robots, name), f"{name} declared in __all__ but missing"

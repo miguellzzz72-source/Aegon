@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from Aegon import EvalLog, eval, read_eval_log
-from Aegon.logging import JsonLogSink
-from Aegon.mock import CubePickEmbodiment, RandomPolicy, ScriptedPolicy
-from Aegon.scene import Scene
-from Aegon.scorer import success_at_end
-from Aegon.task import Task
+from aegon_robots import EvalLog, eval, read_eval_log
+from aegon_robots.logging import JsonLogSink
+from aegon_robots.mock import CubePickEmbodiment, RandomPolicy, ScriptedPolicy
+from aegon_robots.scene import Scene
+from aegon_robots.scorer import success_at_end
+from aegon_robots.task import Task
 
 
 def _cubepick_task() -> Task:

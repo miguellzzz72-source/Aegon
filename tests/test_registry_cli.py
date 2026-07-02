@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-import Aegon.registry as reg
-from Aegon.cli import main
-from Aegon.mock import ScriptedPolicy
-from Aegon.registry import registered, resolve
+import aegon_robots.registry as reg
+from aegon_robots.cli import main
+from aegon_robots.mock import ScriptedPolicy
+from aegon_robots.registry import registered, resolve
 
 
 def test_builtins_are_registered() -> None:
@@ -38,7 +38,7 @@ def test_entrypoint_discovery(monkeypatch: pytest.MonkeyPatch) -> None:
             return ScriptedPolicy
 
     def fake_entry_points(*, group: str) -> list[object]:
-        return [_FakeEP()] if group == "Aegon.policies" else []
+        return [_FakeEP()] if group == "aegon_robots.policies" else []
 
     # Reset discovery state and inject a fake installed plugin.
     monkeypatch.setattr(reg, "entry_points", fake_entry_points)
@@ -83,4 +83,4 @@ def test_cli_run(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
 
 def test_cli_no_command_prints_help(capsys: pytest.CaptureFixture[str]) -> None:
     assert main([]) == 0
-    assert "Aegon" in capsys.readouterr().out
+    assert "Aegon Robots" in capsys.readouterr().out

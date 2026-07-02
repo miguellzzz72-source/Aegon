@@ -1,72 +1,72 @@
 # API reference
 
 Generated automatically from the source docstrings. The public,
-stability-guaranteed surface is everything exported by `Aegon.__all__`
+stability-guaranteed surface is everything exported by `aegon_robots.__all__`
 (`eval`, `eval_set`, `read_eval_log`, `EvalLog` and the other log dataclasses);
 the sections below document the full framework.
 
 ## Core types & spaces
 
-::: Aegon.types
+::: aegon_robots.types
 
-::: Aegon.spaces
+::: aegon_robots.spaces
 
 ## Policy & embodiment
 
-::: Aegon.policy
+::: aegon_robots.policy
 
-::: Aegon.embodiment
+::: aegon_robots.embodiment
 
 ## Tasks & scenes
 
-::: Aegon.scene
+::: aegon_robots.scene
 
-::: Aegon.task
+::: aegon_robots.task
 
 ## Scoring
 
-::: Aegon.scorer
+::: aegon_robots.scorer
 
 ## Rollout, controllers & safety
 
-::: Aegon.rollout
+::: aegon_robots.rollout
 
-::: Aegon.controller
+::: aegon_robots.controller
 
-::: Aegon.approver
+::: aegon_robots.approver
 
-::: Aegon.frames
+::: aegon_robots.frames
 
-::: Aegon.transcript
+::: aegon_robots.transcript
 
 ## Compatibility & errors
 
-::: Aegon.compat
+::: aegon_robots.compat
 
-::: Aegon.errors
+::: aegon_robots.errors
 
 ## Evaluation & logs
 
-::: Aegon.eval
+::: aegon_robots.eval
 
-::: Aegon.log
+::: aegon_robots.log
 
 ## Logging sinks
 
-::: Aegon.logging.sink
+::: aegon_robots.logging.sink
 
-::: Aegon.logging.json_log
+::: aegon_robots.logging.json_log
 
-::: Aegon.logging.rerun_sink
+::: aegon_robots.logging.rerun_sink
 
 ## Registry & CLI
 
-::: Aegon.registry
+::: aegon_robots.registry
 
-::: Aegon.cli
+::: aegon_robots.cli
 
 ## Mock world
 
-::: Aegon.mock.cubepick
+::: aegon_robots.mock.cubepick
 
-::: Aegon.mock.policies
+::: aegon_robots.mock.policies

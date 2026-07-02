@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from Aegon import eval, eval_set
-from Aegon.cli import main
+from aegon_robots import eval, eval_set
+from aegon_robots.cli import main
 
 
 def test_eval_resolves_all_strings(tmp_path: Path) -> None:

@@ -5,8 +5,8 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from Aegon.rollout import StepRecord, TrialRecord
-from Aegon.scorer import (
+from aegon_robots.rollout import StepRecord, TrialRecord
+from aegon_robots.scorer import (
     Score,
     episode_length,
     get_reducer,
@@ -16,7 +16,7 @@ from Aegon.scorer import (
     reduce_scores,
     success_at_end,
 )
-from Aegon.types import Action, Observation, StepResult
+from aegon_robots.types import Action, Observation, StepResult
 
 
 def _record(distances: list[float], *, success: bool, operator: str | None = None) -> TrialRecord:

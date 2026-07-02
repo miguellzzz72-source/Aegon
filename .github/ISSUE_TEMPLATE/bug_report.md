@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a problem with Aegon
+about: Report a problem with Aegon Robots
 title: "[bug] "
 labels: bug
 ---
@@ -20,7 +20,7 @@ A minimal code snippet or steps that reproduce the behavior. The dependency-free
 What you expected to happen.
 
 **Environment**
-- Aegon version (`Aegon --version`):
+- Aegon Robots version (`aegon-robots --version`):
 - Python version:
 - OS:
 - NumPy version:

@@ -1,4 +1,4 @@
-# Aegon
+# Aegon Robots
 
 <p style="font-size: 1.3rem; font-weight: 500; margin-bottom: 0.25rem;">
 The <strong>Inspect AI</strong> for robotics.
@@ -19,7 +19,7 @@ visualization.
 ## One framework, two swappable inputs
 
 LLM evals have a single swappable input: the model. **Robotics evals have two** —
-and Aegon makes both first-class and orthogonal.
+and Aegon Robots makes both first-class and orthogonal.
 
 <div class="grid cards" markdown>
 
@@ -43,7 +43,7 @@ and Aegon makes both first-class and orthogonal.
 
 A **`Task`** — a dataset of `Scene`s (initial conditions, instructions, success
 targets) plus scorers — is defined *independently* of both. Before any rollout,
-Aegon verifies the `(policy, embodiment)` pair is **compatible** and fails fast
+Aegon Robots verifies the `(policy, embodiment)` pair is **compatible** and fails fast
 and loud if not.
 
 ---
@@ -51,19 +51,19 @@ and loud if not.
 ## Quickstart
 
 ```bash
-pip install Aegon            # core (numpy only)
-pip install "Aegon[rerun]"   # + Rerun visualization
+pip install aegon-robots            # core (numpy only)
+pip install "aegon-robots[rerun]"   # + Rerun visualization
 ```
 
 No hardware or simulator required — the dependency-free `CubePick` mock world
 exercises the whole stack:
 
 ```python
-from Aegon import eval
-from Aegon.mock import CubePickEmbodiment, ScriptedPolicy
-from Aegon.scene import Scene
-from Aegon.scorer import success_at_end
-from Aegon.task import Task
+from aegon_robots import eval
+from aegon_robots.mock import CubePickEmbodiment, ScriptedPolicy
+from aegon_robots.scene import Scene
+from aegon_robots.scorer import success_at_end
+from aegon_robots.task import Task
 
 task = Task(
     name="cubepick-reach",
@@ -80,14 +80,14 @@ print(log.status, log.results.metrics)   # success {'success_at_end': 1.0}
 …or from the command line:
 
 ```bash
-Aegon list                                   # registered components
-Aegon run --task cubepick-reach --policy scripted --embodiment cubepick
-Aegon inspect logs/cubepick-reach_*.json     # results table
+aegon-robots list                                   # registered components
+aegon-robots run --task cubepick-reach --policy scripted --embodiment cubepick
+aegon-robots inspect logs/cubepick-reach_*.json     # results table
 ```
 
 ---
 
-## Why Aegon
+## Why Aegon Robots
 
 <div class="grid cards" markdown>
 
@@ -130,8 +130,8 @@ Aegon inspect logs/cubepick-reach_*.json     # results table
 
     ---
 
-    Ship `Aegon-maniskill` or `Aegon-openvla` as separate packages — entry
-    points make them appear in `Aegon list` automatically.
+    Ship `aegon-robots-maniskill` or `aegon-robots-openvla` as separate packages — entry
+    points make them appear in `aegon-robots list` automatically.
 
 </div>
 
@@ -139,9 +139,9 @@ Aegon inspect logs/cubepick-reach_*.json     # results table
 
 ## How it maps to Inspect AI
 
-If you know [Inspect AI](https://inspect.aisi.org.uk/), you already know Aegon.
+If you know [Inspect AI](https://inspect.aisi.org.uk/), you already know Aegon Robots.
 
-| Inspect AI | Aegon |
+| Inspect AI | Aegon Robots |
 |---|---|
 | `Model` | `Policy` (VLA) **+** `Embodiment` *(two inputs)* |
 | `Task = dataset + solver + scorer` | `Task = scenes + controller + scorer` |
@@ -150,5 +150,5 @@ If you know [Inspect AI](https://inspect.aisi.org.uk/), you already know Aegon.
 | `eval()` → `EvalLog` | `eval()` → `EvalLog` |
 | `@task`/`@solver`/`@scorer` + registry | `@task`/`@policy`/`@embodiment`/`@scorer` + entry points |
 
-For LLMs: [`llms.txt`](https://Aegon.github.io/Aegon/llms.txt) ·
-[`llms-full.txt`](https://Aegon.github.io/Aegon/llms-full.txt).
+For LLMs: [`llms.txt`](https://Aegon.github.io/aegon-robots/llms.txt) ·
+[`llms-full.txt`](https://Aegon.github.io/aegon-robots/llms-full.txt).
