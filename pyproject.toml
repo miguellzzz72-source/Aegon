@@ -61,6 +61,7 @@ aegon-robots = "aegon_robots.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/miguellzzz72-source/Aegon"
+Documentation = "https://aegonrobots.org/"
 Repository = "https://github.com/miguellzzz72-source/Aegon"
 Issues = "https://github.com/miguellzzz72-source/Aegon/issues"
 
@@ -74,6 +75,9 @@ source = "vcs"
 # Before the first tag exists, fall back to a sensible dev version instead of failing.
 version_scheme = "guess-next-dev"
 fallback_version = "0.0.0"
+
+[tool.hatch.build]
+exclude = ["src/aegon_robots/CLAUDE.md"]  # agent docs; not for the wheel/sdist
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/aegon_robots"]
