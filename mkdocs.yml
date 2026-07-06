@@ -2,7 +2,7 @@ site_name: Aegon Robots
 site_description: >-
   The Inspect AI for robotics — an evaluation framework for physical AI and VLA
   (vision-language-action) models.
-site_url: https://Aegon.github.io/aegon-robots/
+site_url: https://aegonrobots.org/
 repo_url: https://github.com/miguellzzz72-source/Aegon
 repo_name: miguellzzz72-source/Aegon
 edit_uri: edit/main/docs/
