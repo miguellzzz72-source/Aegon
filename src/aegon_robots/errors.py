@@ -16,9 +16,23 @@ aborts the eval
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from aegon_robots.rollout import TrialRecord
+
 
 class AegonRobotsError(Exception):
-    """Base class for all Aegon Robots errors."""
+    """Base class for all Aegon Robots errors.
+
+    When an error is raised from inside a running trial, the rollout engine
+    attaches the partial [`TrialRecord`][aegon_robots.rollout.TrialRecord] — the
+    steps walked and the transcript events up to the failure — as ``record``,
+    so the orchestrator can preserve it in logs. ``record`` is ``None`` for
+    errors raised outside a rollout (configuration, compatibility, ...).
+    """
+
+    record: TrialRecord | None = None
 
 
 class ConfigError(AegonRobotsError):
