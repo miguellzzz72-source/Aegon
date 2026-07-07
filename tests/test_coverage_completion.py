@@ -17,8 +17,9 @@ import pytest
 import aegon_robots.controller as controller_mod
 import aegon_robots.registry as reg
 from aegon_robots import eval
+from aegon_robots._defaults import parse_value as _parse_value
 from aegon_robots.approver import AutoApprover, ClampApprover
-from aegon_robots.cli import _parse_kvs, _parse_value, main
+from aegon_robots.cli import _parse_kvs, main
 from aegon_robots.compat import check_compatibility
 from aegon_robots.controller import DefaultController, EnsemblingController, SmoothingController
 from aegon_robots.embodiment import EmbodimentInfo
