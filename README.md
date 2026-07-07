@@ -80,6 +80,13 @@ aegon-robots run --task cubepick-reach --policy scripted --embodiment cubepick
 aegon-robots inspect logs/cubepick-reach_*.json            # results table
 ```
 
+…or, with a default policy/embodiment configured once in
+`~/.config/aegon-robots/config.ini`, just tell the robot what to do:
+
+```bash
+aegon-robots "place the spoon on the plate"                # zero-config ad-hoc eval
+```
+
 ## Why Aegon Robots
 
 - 🌍 **Real-world first.** Interfaces assume real-robot reality — human-in-the-loop
