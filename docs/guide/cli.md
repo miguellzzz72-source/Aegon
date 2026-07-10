@@ -1,6 +1,8 @@
 # Command-line interface
 
 The `aegon_robots` CLI wraps the registry and [`eval`][aegon_robots.eval.eval].
+The command is installed as `aegon-robots`, with `aegon-robot` as an alias
+for the common typo; both run the same CLI.
 
 ## Zero-config: `aegon-robots "<instruction>"`
 

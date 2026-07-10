@@ -57,6 +57,8 @@ all = ["aegon-robots[rerun]"]
 
 [project.scripts]
 aegon-robots = "aegon_robots.cli:main"
+# Alias so the common typo `aegon-robot` still works.
+aegon-robot = "aegon_robots.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/miguellzzz72-source/Aegon"
