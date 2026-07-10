@@ -1,0 +1,28 @@
+"""aegon-robots-agent — frontier LLMs as first-class Aegon Robots policies.
+
+An LLM behind any OpenAI-compatible API (OpenRouter, OpenAI, local
+vLLM/Ollama, Anthropic's compat endpoint) drives whatever embodiment it is
+paired with: each tool call becomes one smooth, approver-checked action
+chunk. Registered as the policy ``agent``::
+
+    aegon-robots "pick up the cube" --policy agent \
+        -P model=anthropic/claude-fable-5 --embodiment cubepick
+
+or programmatically::
+
+    from aegon_robots import eval
+    from aegon_robots_agent import LLMAgentPolicy
+
+    eval("my-task", LLMAgentPolicy(model="openai/gpt-5.2"), "cubepick")
+
+The policy is discovered via the ``aegon_robots.policies`` entry point, so
+it shows up in ``aegon-robots list policies`` without being imported first.
+"""
+
+from __future__ import annotations
+
+from aegon_robots_agent.policy import AgentPolicyConfig, LLMAgentPolicy, agent_policy
+
+__all__ = ["AgentPolicyConfig", "LLMAgentPolicy", "agent_policy"]
+
+__version__ = "0.1.0"
