@@ -48,45 +48,66 @@ spaces, semantics, control rate, scene realizability) and fails fast if not.
 ## Install
 
 ```bash
-pip install aegon-robots            # core (numpy only)
-pip install "aegon-robots[rerun]"   # + Rerun visualization
+pip install "aegon-robots[rerun]"
+```
+
+The `rerun` extra powers the live run viewer. For the numpy-only core:
+
+```bash
+pip install aegon-robots
 ```
 
 ## Quickstart
 
-With a default policy/embodiment configured once in
-`~/.config/aegon-robots/config.ini`, just tell the robot what to do:
+Set your defaults once. The policy and embodiment names come from installed
+plugins ([aegon-robots-yam](https://github.com/miguellzzz72-source/aegon-robots-yam)
+shown here; its README covers the embodiment factory):
 
 ```bash
-aegon-robots "place the fork on the plate"                 # zero-config ad-hoc eval
-aegon-robots "place the fork on the plate" --sim           # same, on your configured sim
-```
-
-A config file makes every knob a default (CLI flags override; `--no-rerun` and
-`--no-store-frames` turn the booleans off for a single run):
-
-```ini
-# ~/.config/aegon-robots/config.ini
+mkdir -p ~/.config/aegon-robots && cat > ~/.config/aegon-robots/config.ini <<'EOF'
 [defaults]
-policy = molmoact2        # e.g. from the aegon-robots-yam plugin
-embodiment = my_yam_arms  # your rig's embodiment factory (see the plugin's README)
+policy = molmoact2        # from the aegon-robots-yam plugin
+embodiment = my_yam_arms  # your rig's embodiment factory
 scorer = success_at_end
 max_steps = 1200          # 120 s at 10 Hz
-rerun = true              # live Rerun viewer per run: pip install "aegon-robots[rerun]"
-store_frames = true       # save each run's camera frames under <log-dir>/frames/
+rerun = true              # live viewer of cameras/state/actions each run
+store_frames = true       # save each run's camera frames under logs/frames/
+EOF
 ```
 
-With `rerun = true` every run opens a live viewer streaming the cameras,
-proprioception, and actions straight from the eval pipeline, so you watch
-exactly what the policy sees while the robot moves.
-
-The full command line resolves any registered task/policy/embodiment
-(builtins + installed plugins):
+Then tell the robot what to do:
 
 ```bash
-aegon-robots list                                          # registered components
+aegon-robots "place the fork on the plate"
+```
+
+Every run opens a live Rerun viewer streaming the cameras, proprioception,
+and actions straight from the eval pipeline, so you watch exactly what the
+policy sees while the robot moves. CLI flags override any default
+(`--no-rerun`, `--no-store-frames`, `--max-steps 300`, ...), and the same
+instruction runs on your configured simulator instead of the real robot:
+
+```bash
+aegon-robots "place the fork on the plate" --sim
+```
+
+The full command line resolves any registered task/policy/embodiment
+(builtins + installed plugins). List what is registered:
+
+```bash
+aegon-robots list
+```
+
+Run a registered task with explicit components:
+
+```bash
 aegon-robots run --task cubepick-reach --policy scripted --embodiment cubepick
-aegon-robots inspect logs/cubepick-reach_*.json            # results table
+```
+
+Pretty-print a saved eval log:
+
+```bash
+aegon-robots inspect logs/cubepick-reach_*.json
 ```
 
 And everything is a Python API. No hardware or simulator needed: the
