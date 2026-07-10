@@ -1,8 +1,8 @@
 # Plugins & the registry
 
-Aegon Robots components register by name and resolve from strings — the mechanism the
+Aegon Robots components register by name and resolve from strings: the mechanism the
 CLI and `eval("...", "...", "...")` use. In-tree builtins register via decorators;
-out-of-tree packages publish **entry points**, so an installed plugin appears in
+out-of-tree packages publish entry points, so an installed plugin appears in
 `aegon-robots list` without being imported first.
 
 ## Decorators
@@ -48,7 +48,7 @@ Groups: `aegon_robots.tasks`, `aegon_robots.policies`, `aegon_robots.embodiments
 `aegon_robots.scorers`, `aegon_robots.sinks`. After `pip install aegon-robots-maniskill`, it
 shows up in `aegon-robots list` and resolves by name in `eval()` and the CLI.
 
-This is how the ecosystem stays decoupled: this repository is the **framework**;
+This is how the ecosystem stays decoupled: this repository is the framework;
 specific simulators, VLA weights, and benchmarks live in their own packages.
 
 ## First-party plugins
@@ -56,7 +56,7 @@ specific simulators, VLA weights, and benchmarks live in their own packages.
 Two adapters ship from the Aegon Robots repo itself (as separate packages
 under `plugins/*`), covering both halves of an eval:
 
-### `aegon-robots-isaacsim` — the body
+### `aegon-robots-isaacsim`: the body
 
 Wraps an [Isaac Lab](https://isaac-sim.github.io/IsaacLab/) simulation as an
 embodiment. Installing it makes `isaacsim` resolvable; only `reset()`/`step()`
@@ -68,7 +68,7 @@ aegon-robots run --task my-task --policy my-vla --embodiment isaacsim \
     -E task_id=Isaac-Lift-Cube-Franka-v0
 ```
 
-### `aegon-robots-xpolicylab` — the brain
+### `aegon-robots-xpolicylab`: the brain
 
 Drives any [XPolicyLab](https://github.com/XPolicyLab/XPolicyLab)-served
 policy. XPolicyLab wraps 40+ VLA / imitation-learning policies (π0/π0.5,
