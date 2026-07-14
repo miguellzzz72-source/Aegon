@@ -20,8 +20,8 @@ If you know [Inspect AI](https://inspect.aisi.org.uk/), this is that for robotic
 [![Docs coverage](https://img.shields.io/badge/public%20docstrings-100%25-brightgreen)](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml)
 
 [**Documentation**](https://aegonrobots.org/) ·
-[Quickstart](https://aegonrobots.org/guide/quickstart.html) ·
-[Concepts](https://aegonrobots.org/guide/concepts.html) ·
+[Quickstart](https://aegonrobots.org/guide/quickstart/) ·
+[Concepts](https://aegonrobots.org/guide/concepts/) ·
 [For LLMs](https://aegonrobots.org/llms.txt)
 
 </div>
@@ -68,42 +68,19 @@ below and no activation is needed.
 
 ## Quickstart
 
-Set your defaults once with the interactive wizard:
+Install the plugin for your rig (the wizard suggests this one's components)
+and set your defaults once:
 
 ```bash
+uv pip install aegon-robots-yam   # provides the molmoact2 policy + yam_arms rig
 uv run aegon-robots setup
 ```
 
-It walks you through the defaults (policy, embodiment, scorer, run length),
-lists the camera devices under `/dev/v4l/by-id`, and can tell you which
-physical camera is which: unplug one when asked and the wizard identifies it
-from the device that disappeared. Press Enter to accept the suggested values
-(the [aegon-robots-yam](https://github.com/miguellzzz72-source/aegon-robots-yam)
-plugin shown below) or type your own; install the plugin whose components
-you configure (`uv pip install aegon-robots-yam`) or the wizard will warn
-that the names are not registered. The result lands in
-`~/.config/aegon-robots/config.ini`; note that later `aegon-robots
-config set` edits drop comments from that file.
-
-Prefer to write the file yourself? Replace the three camera paths with your
-rig's V4L2 color nodes:
-
-```bash
-mkdir -p ~/.config/aegon-robots && cat > ~/.config/aegon-robots/config.ini <<'EOF'
-[defaults]
-policy = molmoact2        # from the aegon-robots-yam plugin
-embodiment = yam_arms     # same plugin; cameras configured below
-scorer = success_at_end
-max_steps = 1200          # 120 s at 10 Hz
-rerun = true              # live viewer of cameras/state/actions each run
-store_frames = true       # save each run's camera frames under logs/frames/
-
-[embodiment.args]
-top_cam_device = /dev/v4l/by-id/YOUR-TOP-CAM
-left_cam_device = /dev/v4l/by-id/YOUR-LEFT-CAM
-right_cam_device = /dev/v4l/by-id/YOUR-RIGHT-CAM
-EOF
-```
+The wizard picks your defaults and finds your cameras (unplug one when asked
+and it identifies which is which), then writes
+`~/.config/aegon-robots/config.ini`. On a different rig, install its plugin
+instead and type its component names at the prompts; to write the config file
+by hand, see [the CLI guide](https://aegonrobots.org/guide/cli/).
 
 Then tell the robot what to do:
 
