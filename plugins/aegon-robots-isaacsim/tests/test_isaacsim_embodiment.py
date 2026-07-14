@@ -25,7 +25,6 @@ from aegon_robots import (
 from aegon_robots.compat import check_compatibility
 from aegon_robots.errors import CompatibilityError
 from aegon_robots.types import ActionChunk, Observation
-
 from aegon_robots_isaacsim import IsaacSimEmbodiment, isaacsim_embodiment
 
 _FRANKA_SEM = ActionSemantics(
