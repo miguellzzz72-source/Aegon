@@ -53,7 +53,7 @@ from aegon_robots.spaces import (
     StateField,
     StateSpec,
 )
-from aegon_robots.task import Epochs, Task
+from aegon_robots.task import Epochs, Task, TaskEnvelope
 from aegon_robots.types import Action, ActionChunk, Observation, StepResult
 
 # The public, stability-guaranteed API. Anything not listed here (or prefixed
@@ -88,6 +88,7 @@ __all__ = [
     "StepResult",
     "Target",
     "Task",
+    "TaskEnvelope",
     "TrialRecord",
     "__version__",
     "embodiment",
