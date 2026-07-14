@@ -20,8 +20,8 @@ If you know [Inspect AI](https://inspect.aisi.org.uk/), this is that for robotic
 [![Docs coverage](https://img.shields.io/badge/public%20docstrings-100%25-brightgreen)](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml)
 
 [**Documentation**](https://aegonrobots.org/) ·
-[Quickstart](https://aegonrobots.org/guide/quickstart.html) ·
-[Concepts](https://aegonrobots.org/guide/concepts.html) ·
+[Quickstart](https://aegonrobots.org/guide/quickstart/) ·
+[Concepts](https://aegonrobots.org/guide/concepts/) ·
 [For LLMs](https://aegonrobots.org/llms.txt)
 
 </div>
