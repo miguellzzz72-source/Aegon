@@ -54,6 +54,10 @@ from aegon_robots import eval
 
 ## From the command line
 
+On a real rig, configure defaults once with the interactive wizard
+(`aegon-robots setup`, covered in [the CLI guide](cli.md)). The explicit
+form below needs no configuration:
+
 ```bash
 aegon-robots list                                          # all registered components
 aegon-robots list policies                                 # just policies
