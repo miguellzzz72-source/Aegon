@@ -93,6 +93,8 @@ and actions straight from the eval pipeline, so you watch exactly what the
 policy sees while the robot moves. CLI flags override any default
 (`--no-rerun`, `--no-store-frames`, `--max-steps 300`, ...).
 
+### Drive the robot with an LLM
+
 The policy slot is not limited to VLAs. With the
 [aegon-robots-agent](plugins/aegon-robots-agent/) plugin installed
 (`uv pip install aegon-robots-agent`) and `$ANTHROPIC_API_KEY` set, a
