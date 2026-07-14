@@ -17,6 +17,7 @@ If you know [Inspect AI](https://inspect.aisi.org.uk/), this is that for robotic
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Typed](https://img.shields.io/badge/typed-mypy%20strict-blue)](https://github.com/miguellzzz72-source/Aegon)
 [![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml)
+[![Docs coverage](https://img.shields.io/badge/public%20docstrings-100%25-brightgreen)](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml)
 
 [**Documentation**](https://aegonrobots.org/) ·
 [Quickstart](https://aegonrobots.org/guide/quickstart.html) ·
@@ -67,9 +68,25 @@ below and no activation is needed.
 
 ## Quickstart
 
-Set your defaults once. The policy and embodiment come from installed plugins
-([aegon-robots-yam](https://github.com/miguellzzz72-source/aegon-robots-yam) shown
-here); replace the three camera paths with your rig's V4L2 color nodes:
+Set your defaults once with the interactive wizard:
+
+```bash
+uv run aegon-robots setup
+```
+
+It walks you through the defaults (policy, embodiment, scorer, run length),
+lists the camera devices under `/dev/v4l/by-id`, and can tell you which
+physical camera is which: unplug one when asked and the wizard identifies it
+from the device that disappeared. Press Enter to accept the suggested values
+(the [aegon-robots-yam](https://github.com/miguellzzz72-source/aegon-robots-yam)
+plugin shown below) or type your own; install the plugin whose components
+you configure (`uv pip install aegon-robots-yam`) or the wizard will warn
+that the names are not registered. The result lands in
+`~/.config/aegon-robots/config.ini`; note that later `aegon-robots
+config set` edits drop comments from that file.
+
+Prefer to write the file yourself? Replace the three camera paths with your
+rig's V4L2 color nodes:
 
 ```bash
 mkdir -p ~/.config/aegon-robots && cat > ~/.config/aegon-robots/config.ini <<'EOF'
@@ -97,8 +114,20 @@ uv run aegon-robots "place the fork on the plate"
 Every run opens a live Rerun viewer streaming the cameras, proprioception,
 and actions straight from the eval pipeline, so you watch exactly what the
 policy sees while the robot moves. CLI flags override any default
-(`--no-rerun`, `--no-store-frames`, `--max-steps 300`, ...), and the same
-instruction runs on your configured simulator instead of the real robot:
+(`--no-rerun`, `--no-store-frames`, `--max-steps 300`, ...).
+
+The policy slot is not limited to VLAs. With the
+[aegon-robots-agent](plugins/aegon-robots-agent/) plugin installed
+(`uv pip install aegon-robots-agent`) and `$ANTHROPIC_API_KEY` set, a
+frontier LLM drives the same rig through tool calls, one approver-checked
+motion chunk per call:
+
+```bash
+uv run aegon-robots "place the fork on the plate" --policy agent -P model=anthropic/claude-fable-5
+```
+
+And the same instruction runs on your configured simulator instead of the
+real robot:
 
 ```bash
 uv run aegon-robots "place the fork on the plate" --sim
