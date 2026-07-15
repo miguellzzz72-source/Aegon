@@ -30,8 +30,10 @@ rollout, scores it, and writes an immutable `EvalLog`. Mirrors Inspect AI's
   ties them in: `uv sync --all-packages --extra dev` installs core + all plugins
   editable. They never count toward the core 100% gate (coverage is scoped to
   `aegon_robots`). E.g. `plugins/aegon-robots-isaacsim/` (Isaac Lab
-  embodiment), `plugins/aegon-robots-xpolicylab/` (policy adapter speaking
-  the XPolicyLab websocket protocol — 40+ served VLAs, no xpolicylab dep), and
+  embodiment), `plugins/aegon-robots-ros/` (ROS 1/ROS 2 embodiment speaking
+  rosbridge with no ROS dependency), `plugins/aegon-robots-xpolicylab/`
+  (policy adapter speaking the XPolicyLab websocket protocol — 40+ served VLAs,
+  no xpolicylab dep), and
   `plugins/aegon-robots-agent/` (LLMs as policies via the OpenAI-compatible
   wire format — httpx only, no provider SDKs; registered as `agent`).
 
