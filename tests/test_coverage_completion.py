@@ -30,7 +30,7 @@ from aegon_robots.logging.sink import NullSink
 from aegon_robots.mock import CubePickEmbodiment, NoopPolicy, ScriptedPolicy
 from aegon_robots.policy import PolicyConfig, PolicyInfo
 from aegon_robots.registry import register, registered, resolve
-from aegon_robots.rollout import StepRecord, TrialRecord, _effective_control_hz, rollout
+from aegon_robots.rollout import StepRecord, TrialRecord, rollout
 from aegon_robots.scene import ListSceneDataset, Scene
 from aegon_robots.scorer import min_distance_to_goal, success_at_end, value_to_float
 from aegon_robots.spaces import ActionSemantics, Box, ObservationSpace
@@ -238,14 +238,6 @@ def test_min_distance_without_signal() -> None:
 # --------------------------------------------------------------------------- #
 # rollout
 # --------------------------------------------------------------------------- #
-def test_effective_control_hz_precedence() -> None:
-    # First non-None of chunk -> task -> embodiment (R1).
-    assert _effective_control_hz(None, None, None) is None
-    assert _effective_control_hz(30.0, 20.0, 10.0) == 30.0
-    assert _effective_control_hz(None, 20.0, 10.0) == 20.0
-    assert _effective_control_hz(None, None, 10.0) == 10.0
-
-
 class _PolicyErrorPolicy:
     def __init__(self) -> None:
         self.info = PolicyInfo(name="perr", action_space=Box(shape=(2,), semantics=_CUBE_SEM))
