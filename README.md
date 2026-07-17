@@ -151,7 +151,8 @@ aegon-robots "place the fork on the plate" --policy agent \
 
 Read the recorded agent conversation with
 `aegon-robots inspect LOG.json --transcript`, or open the HTML report with
-`aegon-robots view LOG.json`.
+`aegon-robots view LOG.json`, including the camera frames the model saw (for
+`--store-frames` runs).
 
 ### Generate robot policy code with CaP-X:
 
