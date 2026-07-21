@@ -1,8 +1,8 @@
 # Scoring
 
-A [`Scorer`][aegon_robots.scorer.Scorer] maps a recorded
-[`TrialRecord`][aegon_robots.rollout.TrialRecord] (plus the scene's
-[`Target`][aegon_robots.scene.Target]) to a [`Score`][aegon_robots.scorer.Score]. Scorers
+A [`Scorer`](/api/#aegon_robots.scorer.Scorer) maps a recorded
+[`TrialRecord`](/api/#aegon_robots.rollout.TrialRecord) (plus the scene's
+[`Target`](/api/#aegon_robots.scene.Target)) to a [`Score`](/api/#aegon_robots.scorer.Score). Scorers
 read the *recorded* trajectory (never a live environment), so scoring is
 reproducible from a saved log.
 
@@ -35,14 +35,14 @@ class SmoothMotion:
         return Score(value=-sum(deltas), explanation="negative total command magnitude")
 ```
 
-Register it with [`scorer`][aegon_robots.registry.scorer] to resolve it by name.
+Register it with [`scorer`](/api/#aegon_robots.registry.scorer) to resolve it by name.
 
 ## Epochs and reducers
 
 When a `Task` runs `epochs > 1`, an epoch reducer collapses the per-epoch
 scores of a scene before metrics aggregate across scenes. Reducers are namespaced
 separately from metrics and are selected by name on
-[`Epochs`][aegon_robots.task.Epochs]:
+[`Epochs`](/api/#aegon_robots.task.Epochs):
 
 | Reducer | Meaning |
 |---|---|
@@ -59,6 +59,6 @@ Task(..., epochs=Epochs(count=5, reducer="pass_at_2"))
 
 Real robots have no privileged success oracle. The dominant method is a human
 verdict, captured *once* during the rollout (as a transcript event) and read
-back by [`operator_scorer`][aegon_robots.scorer.operator_scorer], keeping scoring reproducible.
-A [`VLMScorer`][aegon_robots.scorer.VLMScorer] interface is reserved for scoring final
+back by [`operator_scorer`](/api/#aegon_robots.scorer.operator_scorer), keeping scoring reproducible.
+A [`VLMScorer`](/api/#aegon_robots.scorer.VLMScorer) interface is reserved for scoring final
 frames with a vision-language classifier.

@@ -6,12 +6,12 @@ Aegon Robots factors a robotics evaluation into a few small, orthogonal pieces.
 
 Unlike LLM evals (one swappable input, the model), a robotics eval has two:
 
-- [`Policy`][aegon_robots.policy.Policy]: the VLA "brain". Given an
-  [`Observation`][aegon_robots.types.Observation], returns an
-  [`ActionChunk`][aegon_robots.types.ActionChunk]: a horizon of actions executed open-loop
+- [`Policy`](/api/#aegon_robots.policy.Policy): the VLA "brain". Given an
+  [`Observation`](/api/#aegon_robots.types.Observation), returns an
+  [`ActionChunk`](/api/#aegon_robots.types.ActionChunk): a horizon of actions executed open-loop
   (because VLA inference is slower than the control rate). `H = 1` is the
   degenerate reactive case.
-- [`Embodiment`][aegon_robots.embodiment.Embodiment]: the "body + world" (a real robot or
+- [`Embodiment`](/api/#aegon_robots.embodiment.Embodiment): the "body + world" (a real robot or
   a simulator). It produces observations, executes actions, and owns the
   action/observation spaces, the native control rate, and reset/safety machinery.
 
@@ -21,42 +21,42 @@ without inheriting anything. Convenience base classes (`PolicyBase`,
 
 ## Tasks and scenes
 
-A [`Task`][aegon_robots.task.Task] is an embodiment-agnostic benchmark: a dataset
-of [`Scene`][aegon_robots.scene.Scene]s plus scorer(s), a step horizon, and an epoch
+A [`Task`](/api/#aegon_robots.task.Task) is an embodiment-agnostic benchmark: a dataset
+of [`Scene`](/api/#aegon_robots.scene.Scene)s plus scorer(s), a step horizon, and an epoch
 count. A `Scene` is the robotics analog of Inspect AI's `Sample`, one initial
-condition: an instruction, an optional success [`Target`][aegon_robots.scene.Target],
+condition: an instruction, an optional success [`Target`](/api/#aegon_robots.scene.Target),
 and a seed.
 
 ## Compatibility
 
-Before any rollout, [`check_compatibility`][aegon_robots.compat.check_compatibility] verifies the
-`(policy, embodiment)` pair: action dimensions and [`ActionSemantics`][aegon_robots.spaces.ActionSemantics]
+Before any rollout, [`check_compatibility`](/api/#aegon_robots.compat.check_compatibility) verifies the
+`(policy, embodiment)` pair: action dimensions and [`ActionSemantics`](/api/#aegon_robots.spaces.ActionSemantics)
 (control mode, rotation representation, gripper, frame), the observation
 cameras/state keys the policy requires (resolving a name remap), the control rate,
 and whether each scene is realizable on the embodiment. Hard mismatches fail fast
-with a [`CompatibilityError`][aegon_robots.errors.CompatibilityError].
+with a [`CompatibilityError`](/api/#aegon_robots.errors.CompatibilityError).
 
 ## The rollout
 
-[`rollout`][aegon_robots.rollout.rollout] runs one trial as a single control-rate loop:
+[`rollout`](/api/#aegon_robots.rollout.rollout) runs one trial as a single control-rate loop:
 
-1. A [`Controller`][aegon_robots.controller.Controller] decides the next action, internally
+1. A [`Controller`](/api/#aegon_robots.controller.Controller) decides the next action, internally
    calling `policy.act()` and buffering the chunk (so open-loop execution and
    temporal ensembling compose without forking the loop).
-2. An [`Approver`][aegon_robots.approver.Approver] reviews the action before it reaches
+2. An [`Approver`](/api/#aegon_robots.approver.Approver) reviews the action before it reaches
    the embodiment: pass, clamp, or veto (a safety gate).
 3. `embodiment.step(action)` executes it; everything is logged to sinks and
-   recorded in an immutable [`TrialRecord`][aegon_robots.rollout.TrialRecord] (steps, a typed
+   recorded in an immutable [`TrialRecord`](/api/#aegon_robots.rollout.TrialRecord) (steps, a typed
    transcript, inference latencies).
 
-Camera frames are streamed to a [`FrameStore`][aegon_robots.frames.FrameStore] and the
+Camera frames are streamed to a [`FrameStore`](/api/#aegon_robots.frames.FrameStore) and the
 record keeps lightweight references, so long multi-camera episodes stay
 memory-safe.
 
 ## Scoring
 
-A [`Scorer`][aegon_robots.scorer.Scorer] maps a recorded `TrialRecord` (+ the scene's
-`Target`) to a [`Score`][aegon_robots.scorer.Score]. Because scorers consume the
+A [`Scorer`](/api/#aegon_robots.scorer.Scorer) maps a recorded `TrialRecord` (+ the scene's
+`Target`) to a [`Score`](/api/#aegon_robots.scorer.Score). Because scorers consume the
 *recorded* trajectory (not a live environment), scoring is reproducible from a
 saved log. Across the `epochs` of a scene, an epoch reducer (`mean`, `max`,
 `pass_at_k`, …) collapses scores; metrics then aggregate across scenes.
@@ -67,14 +67,14 @@ The error taxonomy resolves the "fail fast vs never-crash-overnight" tension:
 
 | Class | Policy |
 |---|---|
-| [`CompatibilityError`][aegon_robots.errors.CompatibilityError], `ConfigError` | fail fast, before any rollout |
-| [`PolicyError`][aegon_robots.errors.PolicyError] | record the trial, then continue or halt per `fail_on_error` (`True` = first error, `0<x<1` = proportion, `x>1` = count), checked after every trial |
-| [`EmbodimentFault`][aegon_robots.errors.EmbodimentFault], [`SafetyAbort`][aegon_robots.errors.SafetyAbort] | **always halt**: a faulted/unsafe robot never auto-advances |
+| [`CompatibilityError`](/api/#aegon_robots.errors.CompatibilityError), `ConfigError` | fail fast, before any rollout |
+| [`PolicyError`](/api/#aegon_robots.errors.PolicyError) | record the trial, then continue or halt per `fail_on_error` (`True` = first error, `0<x<1` = proportion, `x>1` = count), checked after every trial |
+| [`EmbodimentFault`](/api/#aegon_robots.errors.EmbodimentFault), [`SafetyAbort`](/api/#aegon_robots.errors.SafetyAbort) | **always halt**: a faulted/unsafe robot never auto-advances |
 
 Failures inside a trial (including `reset`) are wrapped into the taxonomy; a
 crashing approver becomes a `SafetyAbort` (it can no longer vouch for safety).
 Every error raised from inside a trial carries the partial
-[`TrialRecord`][aegon_robots.rollout.TrialRecord] on its `record` attribute, so the
+[`TrialRecord`](/api/#aegon_robots.rollout.TrialRecord) on its `record` attribute, so the
 steps that did run are delivered to sinks. Errored trials are recorded but
 never scored: a failed trial cannot masquerade as data in the metrics.
 A finished run in which every trial errored ends with `status: "error"` even
@@ -83,8 +83,8 @@ success.
 
 ## The eval log
 
-[`eval`][aegon_robots.eval.eval] orchestrates scenes × epochs and returns immutable
-[`EvalLog`][aegon_robots.log.EvalLog]s (status, spec, results, stats, per-scene samples,
+[`eval`](/api/#aegon_robots.eval.eval) orchestrates scenes × epochs and returns immutable
+[`EvalLog`](/api/#aegon_robots.log.EvalLog)s (status, spec, results, stats, per-scene samples,
 error). Logs are written atomically as schema-versioned JSON with a read-back
 guarantee. Once rollouts have started, an `EvalLog` is always produced and
 persisted: scorer or reducer failures degrade the run to an error log rather
