@@ -98,8 +98,38 @@ const config: Config = {
       ],
     },
     footer: {
-      style: 'dark',
-      copyright: 'Copyright © Aegon Robots contributors',
+      style: 'light',
+      links: [
+        {
+          title: 'Docs',
+          items: [
+            {label: 'Quickstart', to: '/guide/quickstart/'},
+            {label: 'Concepts', to: '/guide/concepts/'},
+            {label: 'API reference', to: '/api/'},
+          ],
+        },
+        {
+          title: 'Community',
+          items: [
+            {
+              label: 'GitHub',
+              href: 'https://github.com/miguellzzz72-source/Aegon',
+            },
+            {
+              label: 'Issues',
+              href: 'https://github.com/miguellzzz72-source/Aegon/issues',
+            },
+          ],
+        },
+        {
+          title: 'More',
+          items: [
+            {label: 'Aegon', href: 'https://Aegon.org/'},
+            {label: 'For LLMs: llms.txt', href: 'pathname:///llms.txt'},
+          ],
+        },
+      ],
+      copyright: `Copyright © ${new Date().getFullYear()} Aegon. Released under the <a href="https://github.com/miguellzzz72-source/Aegon/blob/main/LICENSE">MIT License</a>.`,
     },
     prism: {
       theme: prismThemes.github,
