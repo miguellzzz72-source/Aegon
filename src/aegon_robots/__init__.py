@@ -54,12 +54,13 @@ from aegon_robots.spaces import (
     StateSpec,
 )
 from aegon_robots.task import Epochs, Task, TaskEnvelope
-from aegon_robots.types import Action, ActionChunk, Observation, StepResult
+from aegon_robots.types import OPERATOR_END, Action, ActionChunk, Observation, StepResult
 
 # The public, stability-guaranteed API. Anything not listed here (or prefixed
 # with ``_``) is private. Authoring a benchmark, policy, or embodiment should only
 # need these names.
 __all__ = [
+    "OPERATOR_END",
     "Action",
     "ActionChunk",
     "ActionSemantics",
