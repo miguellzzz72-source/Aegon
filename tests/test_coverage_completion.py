@@ -17,11 +17,11 @@ import pytest
 import aegon_robots.controller as controller_mod
 import aegon_robots.registry as reg
 from aegon_robots import eval
-from aegon_robots._defaults import parse_value as _parse_value
 from aegon_robots.approver import AutoApprover, ClampApprover
 from aegon_robots.cli import _parse_kvs, main
 from aegon_robots.compat import check_compatibility
 from aegon_robots.controller import DefaultController, EnsemblingController, SmoothingController
+from aegon_robots.defaults import _parse_value
 from aegon_robots.embodiment import EmbodimentInfo
 from aegon_robots.errors import EmbodimentFault, PolicyError
 from aegon_robots.eval import _git_commit, _should_fail
