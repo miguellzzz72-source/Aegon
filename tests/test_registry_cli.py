@@ -12,8 +12,16 @@ import pytest
 
 import aegon_robots.cli as cli
 import aegon_robots.registry as reg
-from aegon_robots._defaults import ENV_EMBODIMENT, ENV_POLICY, ENV_SIM_EMBODIMENT
 from aegon_robots.cli import main
+from aegon_robots.defaults import (
+    _ENV_EMBODIMENT as ENV_EMBODIMENT,
+)
+from aegon_robots.defaults import (
+    _ENV_POLICY as ENV_POLICY,
+)
+from aegon_robots.defaults import (
+    _ENV_SIM_EMBODIMENT as ENV_SIM_EMBODIMENT,
+)
 from aegon_robots.log import EvalLog, EvalResults, EvalSpec, EvalStats, SceneResult
 from aegon_robots.mock import ScriptedPolicy
 from aegon_robots.registry import registered, resolve
