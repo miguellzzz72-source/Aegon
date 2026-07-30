@@ -397,7 +397,7 @@ provides-extras = ["all", "dev", "docs", "rerun", "viz"]
 
 [[package]]
 name = "aegon-robots-agent"
-version = "0.18.0"
+version = "0.19.0"
 source = { editable = "plugins/aegon-robots-agent" }
 dependencies = [
     { name = "httpx" },
@@ -428,7 +428,7 @@ provides-extras = ["dev"]
 
 [[package]]
 name = "aegon-robots-capx"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "plugins/aegon-robots-capx" }
 dependencies = [
     { name = "httpx" },
