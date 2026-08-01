@@ -15,17 +15,17 @@ If you know [Inspect AI](https://inspect.aisi.org.uk/), this is that for robotic
 
 ![Status: alpha](https://img.shields.io/badge/status-alpha-blue)
 [![CI](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml/badge.svg)](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml)
-[![Docs](https://github.com/miguellzzz72-source/Aegon/actions/workflows/docs.yml/badge.svg)](https://aegonrobots.org/)
+[![Docs](https://github.com/miguellzzz72-source/Aegon/actions/workflows/docs.yml/badge.svg)](https://docs.aegonrobots.org/)
 [![Python](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)](https://github.com/miguellzzz72-source/Aegon)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Typed](https://img.shields.io/badge/typed-mypy%20strict-blue)](https://github.com/miguellzzz72-source/Aegon)
 [![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml)
 [![Docs coverage](https://img.shields.io/badge/public%20docstrings-100%25-brightgreen)](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml)
 
-[**Documentation**](https://aegonrobots.org/) ·
-[Quickstart](https://aegonrobots.org/guide/quickstart/) ·
-[Concepts](https://aegonrobots.org/guide/concepts/) ·
-[For LLMs](https://aegonrobots.org/llms.txt)
+[**Documentation**](https://docs.aegonrobots.org/) ·
+[Quickstart](https://docs.aegonrobots.org/guide/quickstart/) ·
+[Concepts](https://docs.aegonrobots.org/guide/concepts/) ·
+[For LLMs](https://docs.aegonrobots.org/llms.txt)
 
 </div>
 
@@ -68,7 +68,7 @@ The wizard picks your defaults, finds your cameras, and asks about behavior
 toggles declared by the embodiment plugin, such as yam's `auto_start`, then
 writes `~/.config/aegon-robots/config.ini`. On a different rig, install its
 plugin instead and type its component names at the prompts; to write the config
-file by hand, see [the CLI guide](https://aegonrobots.org/guide/cli/).
+file by hand, see [the CLI guide](https://docs.aegonrobots.org/guide/cli/).
 
 The `molmoact2` policy is only a client: nothing moves until the MolmoAct2
 server is listening, and the server does not start itself or survive a
@@ -313,7 +313,7 @@ Trossen discontinued the WidowX 250S in July 2025. That adapter supports
 existing 250S rigs; the successor WidowX AI uses a different stack.
 
 New robot integrations are welcome. If your rig is not listed,
-[Authoring an embodiment adapter](https://aegonrobots.org/guide/adapters/)
+[Authoring an embodiment adapter](https://docs.aegonrobots.org/guide/adapters/)
 walks through both halves of the pair, and opening an issue with the robot and
 its SDK is a good first step.
 
@@ -450,9 +450,9 @@ and backend adapters live in separate plugin packages.
 ## Documentation
 
 Full guides and an auto-generated API reference live at
-**[aegonrobots.org](https://aegonrobots.org/)**.
-LLM-friendly versions: [`llms.txt`](https://aegonrobots.org/llms.txt)
-and [`llms-full.txt`](https://aegonrobots.org/llms-full.txt).
+**[docs.aegonrobots.org](https://docs.aegonrobots.org/)**.
+LLM-friendly versions: [`llms.txt`](https://docs.aegonrobots.org/llms.txt)
+and [`llms-full.txt`](https://docs.aegonrobots.org/llms-full.txt).
 
 ## Development
 

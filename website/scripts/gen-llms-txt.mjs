@@ -32,7 +32,7 @@ function titleFromMarkdown(markdown, file) {
 }
 
 function siteUrl(file) {
-  return `https://aegonrobots.org/${file.replace(/\.md$/, '/')}`;
+  return `https://docs.aegonrobots.org/${file.replace(/\.md$/, '/')}`;
 }
 
 const guides = await Promise.all(

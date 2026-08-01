@@ -20,7 +20,7 @@ const config: Config = {
       },
     },
   ],
-  url: 'https://aegonrobots.org',
+  url: 'https://docs.aegonrobots.org',
   baseUrl: '/',
   organizationName: 'Aegon',
   projectName: 'aegon-robots',
