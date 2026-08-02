@@ -58,7 +58,7 @@ aegon-robot = "aegon_robots.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/miguellzzz72-source/Aegon"
-Documentation = "https://docs.aegonrobots.org/"
+Documentation = "https://aegonrobots.org/"
 Repository = "https://github.com/miguellzzz72-source/Aegon"
 Issues = "https://github.com/miguellzzz72-source/Aegon/issues"
 

@@ -6,7 +6,7 @@ def test_package_imports_and_exports() -> None:
 
     # Pinned so a version bump that misses either side fails loudly (the
     # 0.1.0 hardcode shipped stale through two releases unnoticed).
-    assert aegon_robots_agent.__version__ == "0.20.0"
+    assert aegon_robots_agent.__version__ == "0.19.1"
     assert callable(aegon_robots_agent.agent_policy)
     assert aegon_robots_agent.__all__ == [
         "ENV_MODEL",
@@ -14,7 +14,6 @@ def test_package_imports_and_exports() -> None:
         "AnthropicClient",
         "AssistantMessage",
         "ChatClient",
-        "GeminiLiveClient",
         "LLMAgentPolicy",
         "Provider",
         "ResponsesClient",
