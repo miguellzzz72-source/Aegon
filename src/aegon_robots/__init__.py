@@ -48,6 +48,7 @@ from aegon_robots.scorer import (
     reached_goal_state,
     success_at_end,
 )
+from aegon_robots.session import OperatorSession
 from aegon_robots.spaces import (
     ABSOLUTE_CONTROL_MODES,
     ActionSemantics,
@@ -85,6 +86,7 @@ __all__ = [
     "ObservationSpace",
     "OperatorConsole",
     "OperatorInput",
+    "OperatorSession",
     "Policy",
     "PolicyBase",
     "PolicyConfig",
