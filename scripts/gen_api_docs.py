@@ -20,7 +20,7 @@ _SECTIONS = (
     ),
     ("User configuration", ("aegon_robots.defaults",)),
     ("Tasks & scenes", ("aegon_robots.scene", "aegon_robots.task")),
-    ("Scoring", ("aegon_robots.scorer",)),
+    ("Scoring", ("aegon_robots.scorer", "aegon_robots.grader")),
     (
         "Rollout, controllers & safety",
         (

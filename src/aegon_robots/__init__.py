@@ -27,6 +27,7 @@ from aegon_robots.embodiment import (
     EmbodimentInfo,
 )
 from aegon_robots.eval import eval, eval_set
+from aegon_robots.grader import Grader, operator_grader
 from aegon_robots.log import (
     EvalLog,
     EvalResults,
@@ -38,6 +39,7 @@ from aegon_robots.log import (
 from aegon_robots.policy import Policy, PolicyBase, PolicyConfig, PolicyInfo
 from aegon_robots.registry import (
     embodiment,
+    grader,
     operator_input,
     policy,
     registered,
@@ -91,6 +93,7 @@ __all__ = [
     "EvalResults",
     "EvalSpec",
     "EvalStats",
+    "Grader",
     "Observation",
     "ObservationSpace",
     "OperatorConsole",
@@ -117,7 +120,9 @@ __all__ = [
     "episode_length",
     "eval",
     "eval_set",
+    "grader",
     "min_distance_to_goal",
+    "operator_grader",
     "operator_input",
     "operator_scorer",
     "policy",

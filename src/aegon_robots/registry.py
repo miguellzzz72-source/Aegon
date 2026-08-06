@@ -8,7 +8,8 @@ being imported first.
 
 Entry-point groups:
 ``aegon_robots.tasks``, ``aegon_robots.policies``, ``aegon_robots.embodiments``,
-``aegon_robots.scorers``, ``aegon_robots.sinks``, ``aegon_robots.operator_inputs``.
+``aegon_robots.scorers``, ``aegon_robots.graders``, ``aegon_robots.sinks``,
+``aegon_robots.operator_inputs``.
 """
 
 from __future__ import annotations
@@ -18,12 +19,13 @@ from collections.abc import Callable
 from importlib.metadata import entry_points
 from typing import Any, TypeVar
 
-Kind = str  # "task" | "policy" | "embodiment" | "scorer" | "sink" | "operator_input"
+Kind = str  # "task" | "policy" | "embodiment" | "scorer" | "grader" | "sink" | "operator_input"
 KINDS: tuple[Kind, ...] = (
     "task",
     "policy",
     "embodiment",
     "scorer",
+    "grader",
     "sink",
     "operator_input",
 )
@@ -33,6 +35,7 @@ _GROUPS: dict[Kind, str] = {
     "policy": "aegon_robots.policies",
     "embodiment": "aegon_robots.embodiments",
     "scorer": "aegon_robots.scorers",
+    "grader": "aegon_robots.graders",
     "sink": "aegon_robots.sinks",
     "operator_input": "aegon_robots.operator_inputs",
 }
@@ -77,6 +80,11 @@ def embodiment(name: str | None = None) -> Callable[[F], F]:
 def scorer(name: str | None = None) -> Callable[[F], F]:
     """Decorator: register a scorer factory under ``name``."""
     return register("scorer", name)
+
+
+def grader(name: str | None = None) -> Callable[[F], F]:
+    """Decorator: register a grader factory under ``name``."""
+    return register("grader", name)
 
 
 def sink(name: str | None = None) -> Callable[[F], F]:
