@@ -8,7 +8,7 @@ out-of-tree packages publish entry points, so an installed plugin appears in
 ## Decorators
 
 ```python
-from aegon_robots.registry import embodiment, policy, scorer, task
+from aegon_robots.registry import embodiment, operator_input, policy, scorer, task
 
 @policy("my-vla")
 class MyVLA: ...
@@ -21,6 +21,9 @@ def smooth(): ...
 
 @task("my-bench")
 def my_bench(): ...
+
+@operator_input("push-to-talk")
+def push_to_talk(): ...
 ```
 
 ## Resolving
@@ -45,8 +48,9 @@ openvla = "aegon_robots_openvla:OpenVLAPolicy"
 ```
 
 Groups: `aegon_robots.tasks`, `aegon_robots.policies`, `aegon_robots.embodiments`,
-`aegon_robots.scorers`, `aegon_robots.sinks`. After `pip install aegon-robots-maniskill`, it
-shows up in `aegon-robots list` and resolves by name in `eval()` and the CLI.
+`aegon_robots.scorers`, `aegon_robots.sinks`, and `aegon_robots.operator_inputs`. After
+`pip install aegon-robots-maniskill`, it shows up in `aegon-robots list` and resolves by name
+in `eval()` and the CLI.
 
 This is how the ecosystem stays decoupled: this repository is the framework;
 specific simulators, VLA weights, and benchmarks live in their own packages.
@@ -76,8 +80,8 @@ class instead of comparing names.
 
 ## First-party plugins
 
-Five adapters ship from the Aegon Robots repository as separate packages,
-covering both halves of an eval:
+Six plugins ship from the Aegon Robots repository as separate packages, covering policies,
+embodiments, and attended operator input:
 
 - [`aegon-robots-ros`](https://github.com/miguellzzz72-source/Aegon/tree/main/plugins/aegon-robots-ros):
   run evals on ROS 1 or ROS 2 arms through rosbridge, with no ROS installation
@@ -99,6 +103,10 @@ covering both halves of an eval:
   Model-generated Python calls separately served SAM3, Contact-GraspNet, and
   Pyroki helpers, then queues approver-checked joint targets behind `--policy
   capx`.
+- [`aegon-robots-voice`](https://github.com/miguellzzz72-source/Aegon/tree/main/plugins/aegon-robots-voice):
+  transcribe local microphone speech into feedback during an attended run with
+  `--voice`. Silence filtering keeps empty or unreliable candidates out of the
+  operator-message stream.
 
 ### `aegon-robots-isaacsim`: the body
 

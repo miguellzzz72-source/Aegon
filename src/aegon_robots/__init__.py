@@ -36,7 +36,16 @@ from aegon_robots.log import (
     read_eval_log,
 )
 from aegon_robots.policy import Policy, PolicyBase, PolicyConfig, PolicyInfo
-from aegon_robots.registry import embodiment, policy, registered, resolve, scorer, sink, task
+from aegon_robots.registry import (
+    embodiment,
+    operator_input,
+    policy,
+    registered,
+    resolve,
+    scorer,
+    sink,
+    task,
+)
 from aegon_robots.rollout import TrialRecord
 from aegon_robots.scene import Scene, Target
 from aegon_robots.scorer import (
@@ -109,6 +118,7 @@ __all__ = [
     "eval",
     "eval_set",
     "min_distance_to_goal",
+    "operator_input",
     "operator_scorer",
     "policy",
     "reached_goal_state",
