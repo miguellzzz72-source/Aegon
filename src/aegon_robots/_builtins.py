@@ -6,9 +6,10 @@ lookup, so importing ``aegon_robots`` stays cheap and free of import cycles.
 
 from __future__ import annotations
 
+from aegon_robots.grader import operator_grader
 from aegon_robots.logging import JsonLogSink, RerunSink
 from aegon_robots.mock import CubePickEmbodiment, NoopPolicy, RandomPolicy, ScriptedPolicy
-from aegon_robots.registry import embodiment, policy, scorer, sink, task
+from aegon_robots.registry import embodiment, grader, policy, scorer, sink, task
 from aegon_robots.scene import Scene
 from aegon_robots.scorer import (
     episode_length,
@@ -33,6 +34,9 @@ scorer("episode_length")(episode_length)
 scorer("min_distance_to_goal")(min_distance_to_goal)
 scorer("reached_goal_state")(reached_goal_state)
 scorer("operator")(operator_scorer)
+
+# Graders
+grader("operator")(operator_grader)
 
 # Sinks
 sink("json")(JsonLogSink)
