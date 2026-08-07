@@ -915,7 +915,7 @@ provides-extras = ["dev"]
 
 [[package]]
 name = "aegon-robots-voice"
-version = "0.4.0"
+version = "0.5.0"
 source = { editable = "plugins/aegon-robots-voice" }
 dependencies = [
     { name = "faster-whisper" },
