@@ -42,6 +42,7 @@ _SECTIONS = (
         (
             "aegon_robots.logging.sink",
             "aegon_robots.logging.json_log",
+            "aegon_robots.logging.live_log",
             "aegon_robots.logging.rerun_sink",
         ),
     ),
