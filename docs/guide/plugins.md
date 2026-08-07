@@ -105,8 +105,9 @@ embodiments, and attended operator input:
   capx`.
 - [`aegon-robots-voice`](https://github.com/miguellzzz72-source/Aegon/tree/main/plugins/aegon-robots-voice):
   transcribe local microphone speech into feedback during an attended run with
-  `--voice`. Silence filtering keeps empty or unreliable candidates out of the
-  operator-message stream.
+  `--voice`, or narrate streamed policy notes through local Kokoro speech with
+  `run --speak`. Silence filtering protects the input path, while bounded
+  drop-oldest buffering keeps speech output off the control loop.
 
 ### `aegon-robots-isaacsim`: the body
 
