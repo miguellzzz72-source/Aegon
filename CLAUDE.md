@@ -39,8 +39,8 @@ rollout, scores it, and writes an immutable `EvalLog`. Mirrors Inspect AI's
   SDKs; registered as `agent`), and
   `plugins/aegon-robots-capx/` (CaP-X code-as-policy over perception and IK
   HTTP servers; registered as `capx`), and
-  `plugins/aegon-robots-voice/` (local microphone capture and faster-whisper
-  transcription; registered as the `voice` operator input).
+  `plugins/aegon-robots-voice/` (local microphone capture and local transcription,
+  with Parakeet as the default; registered as the `voice` operator input).
 
 ## Working here
 
