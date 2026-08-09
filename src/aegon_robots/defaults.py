@@ -34,7 +34,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-__all__ = ["Defaults", "config_path", "load_defaults"]
+from aegon_robots._dotenv import init_dotenv
+
+__all__ = ["Defaults", "config_path", "init_dotenv", "load_defaults"]
 
 _ENV_CONFIG = "AEGON_ROBOTS_CONFIG"
 _ENV_POLICY = "AEGON_ROBOTS_POLICY"
