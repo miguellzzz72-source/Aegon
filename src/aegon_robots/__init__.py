@@ -70,6 +70,7 @@ from aegon_robots.spaces import (
     StateSpec,
 )
 from aegon_robots.task import Epochs, Task, TaskEnvelope
+from aegon_robots.taskgen import generate_scene
 from aegon_robots.types import OPERATOR_END, Action, ActionChunk, Observation, StepResult
 
 # The public, stability-guaranteed API. Anything not listed here (or prefixed
@@ -120,6 +121,7 @@ __all__ = [
     "episode_length",
     "eval",
     "eval_set",
+    "generate_scene",
     "grader",
     "min_distance_to_goal",
     "operator_grader",
