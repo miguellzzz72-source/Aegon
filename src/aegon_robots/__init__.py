@@ -27,7 +27,7 @@ from aegon_robots.embodiment import (
     EmbodimentInfo,
 )
 from aegon_robots.eval import eval, eval_set
-from aegon_robots.grader import Grader, operator_grader
+from aegon_robots.grader import Grader, operator_grader, vlm_grader
 from aegon_robots.log import (
     EvalLog,
     EvalResults,
@@ -136,4 +136,5 @@ __all__ = [
     "sink",
     "success_at_end",
     "task",
+    "vlm_grader",
 ]
