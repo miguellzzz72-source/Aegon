@@ -429,8 +429,8 @@ jobs:
           plugins/aegon-robots-jev/src/aegon_robots_jev
           plugins/aegon-robots-jev/tests
       - name: Pytest (plugin, with coverage)
-        # Report-only, like the other plugin jobs. The root 100% gate remains
-        # scoped to the numpy-only aegon_robots core package.
+        # Gating: this plugin owns its own 100 % coverage floor, separate from
+        # the root gate scoped to the numpy-only aegon_robots core package.
         run: >
           uv run --no-sync python -m pytest plugins/aegon-robots-jev/tests -q
           --cov=aegon_robots_jev --cov-report=term-missing --cov-fail-under=100
