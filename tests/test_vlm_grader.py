@@ -9,12 +9,17 @@ import numpy as np
 import numpy.typing as npt
 import pytest
 
+from aegon_robots import eval as ir_eval
+from aegon_robots._pngenc import png_data_url
 from aegon_robots.errors import ConfigError
 from aegon_robots.frames import FrameStore
 from aegon_robots.grader import Grader, vlm_grader
+from aegon_robots.mock import CubePickEmbodiment, ScriptedPolicy
 from aegon_robots.registry import resolve
 from aegon_robots.rollout import StepRecord, TrialRecord
 from aegon_robots.scene import Scene
+from aegon_robots.scorer import success_at_end
+from aegon_robots.task import Task
 from aegon_robots.types import Action, Observation, StepResult
 
 
@@ -72,6 +77,54 @@ def _scene() -> Scene:
 
 def _labels(parts: list[dict[str, object]]) -> list[object]:
     return [p["text"] for p in parts if p["type"] == "text"][1:]
+
+
+def _image_urls(parts: list[dict[str, object]]) -> list[str]:
+    urls: list[str] = []
+    for part in parts:
+        if part["type"] != "image_url":
+            continue
+        image_url = part["image_url"]
+        assert isinstance(image_url, dict)
+        url = image_url["url"]
+        assert isinstance(url, str)
+        urls.append(url)
+    return urls
+
+
+def test_trial_record_parked_observation_defaults_to_none() -> None:
+    record = TrialRecord(scene_id="s", epoch=0, seed=0)
+
+    assert record.parked_observation is None
+
+
+def test_eval_records_vlm_and_embodiment_judgement_sources(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    post = _CapturePost()
+    task = Task(
+        name="vlm-source-test",
+        scenes=[Scene(id=f"s{seed}", instruction="reach", init_seed=seed) for seed in range(4)],
+        scorer=success_at_end(),
+        max_steps=8,
+    )
+
+    (log,) = ir_eval(
+        task,
+        ScriptedPolicy(),
+        CubePickEmbodiment(),
+        grader=_vlm(post, monkeypatch),
+        log_dir=str(tmp_path),
+    )
+
+    reasons = tuple(sample.termination_reasons[0] for sample in log.samples)
+    sources = tuple(sample.judgement_sources[0] for sample in log.samples)
+    assert reasons == ("max_steps", "success", "success", "max_steps")
+    assert sources == ("vlm", "embodiment", "embodiment", "vlm")
+    assert all(
+        len(sample.judgement_sources) == len(sample.termination_reasons) for sample in log.samples
+    )
+    assert len(post.requests) == 2
 
 
 def test_vlm_grader_registry_roundtrip(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -192,6 +245,85 @@ def test_vlm_grader_without_initial_frames_reworks_the_frames_sentence(
     assert "You will see the final frames (after the trial ended)." in text
     assert "initial frames" not in text
     assert _labels(parts) == ["final frame, camera 'cam'"]
+
+
+def test_vlm_grader_prefers_parked_frames_and_records_provenance(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    post = _CapturePost()
+    grader = _vlm(post, monkeypatch)
+    last = _frame(9)
+    parked = _frame(7)
+    record = _framed_record(final={"last": last})
+    record.parked_observation = Observation(images={"parked": parked})
+
+    grader.grade(record, _scene())
+
+    parts = post.message_parts()
+    assert _labels(parts) == ["final frame, camera 'parked'"]
+    assert png_data_url(parked) in _image_urls(parts)
+    assert png_data_url(last) not in _image_urls(parts)
+    assert record.metadata["graded_frames"] == "parked"
+
+
+def test_vlm_grader_sorts_and_caps_parked_cameras(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    post = _CapturePost()
+    grader = _vlm(post, monkeypatch, max_cameras=2)
+    record = _framed_record()
+    record.parked_observation = Observation(
+        images={"z_cam": _frame(3), "b_cam": _frame(2), "a_cam": _frame(1)}
+    )
+
+    grader.grade(record, _scene())
+
+    assert _labels(post.message_parts()) == [
+        "final frame, camera 'a_cam'",
+        "final frame, camera 'b_cam'",
+    ]
+
+
+@pytest.mark.parametrize("parked", [None, Observation()])
+def test_vlm_grader_falls_back_when_parked_frames_are_absent(
+    parked: Observation | None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    post = _CapturePost()
+    grader = _vlm(post, monkeypatch)
+    last = _frame(9)
+    record = _framed_record(final={"last": last})
+    record.parked_observation = parked
+
+    grader.grade(record, _scene())
+
+    parts = post.message_parts()
+    assert _labels(parts) == ["final frame, camera 'last'"]
+    assert png_data_url(last) in _image_urls(parts)
+    assert "graded_frames" not in record.metadata
+
+
+def test_vlm_grader_grades_zero_step_trial_from_parked_frames(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    post = _CapturePost()
+    grader = _vlm(post, monkeypatch)
+    record = TrialRecord(
+        scene_id="s",
+        epoch=0,
+        seed=0,
+        parked_observation=Observation(images={"parked": _frame(7)}),
+    )
+
+    grader.grade(record, _scene())
+
+    parts = post.message_parts()
+    text = parts[0]["text"]
+    assert isinstance(text, str)
+    assert "You will see the final frames (after the trial ended)." in text
+    assert "initial frames" not in text
+    assert _labels(parts) == ["final frame, camera 'parked'"]
+    assert record.operator_judgement == "success"
+    assert record.metadata["graded_frames"] == "parked"
 
 
 def test_vlm_grader_loads_frame_refs_sorted_and_capped(
@@ -354,6 +486,21 @@ def test_vlm_grader_degrades_on_unparseable_reply(
     err = capsys.readouterr().err
     assert "no GRADE line in the reply" in err
     assert "the trial went fine" in err
+
+
+def test_vlm_grader_leaves_no_marker_when_grading_degrades(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A degraded trial leaves the record unchanged, provenance marker included."""
+    post = _CapturePost(reply="no verdict here")
+    record = _framed_record()
+    record.parked_observation = Observation(images={"parked": _frame(7)})
+
+    _vlm(post, monkeypatch).grade(record, _scene())
+
+    assert record.operator_judgement is None
+    assert "graded_frames" not in record.metadata
+    assert "no GRADE line in the reply" in capsys.readouterr().err
 
 
 def test_vlm_grader_caps_the_note(monkeypatch: pytest.MonkeyPatch) -> None:
