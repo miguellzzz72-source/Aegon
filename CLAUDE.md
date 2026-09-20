@@ -39,9 +39,6 @@ rollout, scores it, and writes an immutable `EvalLog`. Mirrors Inspect AI's
   SDKs; registered as `agent`), and
   `plugins/aegon-robots-capx/` (CaP-X code-as-policy over perception and IK
   HTTP servers; registered as `capx`), and
-  `plugins/aegon-robots-jev/` (TypeSafe's text-only Jev decision model over
-  AprilTag world state, one Choice question per step via the OpenRouter
-  Decisions API; registered as `jev` plus the scorer `jev_cube_in_bowl`), and
   `plugins/aegon-robots-voice/` (local microphone transcription with Parakeet and
   local Kokoro policy narration; registered as the `voice` operator input and
   `speaker` sink).
