@@ -10,6 +10,7 @@ slice accepts already-constructed objects; registry-string resolution
 from __future__ import annotations
 
 import json
+import math
 import os
 import subprocess
 import time
@@ -353,6 +354,15 @@ def eval(
     rollout) if the policy and embodiment are incompatible, and
     [`ConfigError`][aegon_robots.errors.ConfigError] for an invalid epoch reducer.
     """
+    if not isinstance(fail_on_error, bool) and not (
+        isinstance(fail_on_error, (int, float))
+        and math.isfinite(fail_on_error)
+        and fail_on_error >= 0
+    ):
+        raise ConfigError(
+            f"fail_on_error must be a boolean or finite float >= 0, got {fail_on_error!r}"
+        )
+
     from aegon_robots.registry import resolve
 
     before_scoring, resolved_grader = _grading_hook(grader, before_scoring)
@@ -905,6 +915,8 @@ def eval_set(
     """
     before_scoring, resolved_grader = _grading_hook(grader, before_scoring)
     task_list = [tasks] if isinstance(tasks, Task | str) else list(tasks)
+    if not task_list:
+        raise ConfigError("eval_set() requires at least one task; got an empty sequence")
     logs: list[EvalLog] = []
     for task in task_list:
         try:
