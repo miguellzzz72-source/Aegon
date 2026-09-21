@@ -65,10 +65,11 @@ aegon-robots setup
 ```
 
 The wizard picks your defaults, finds your cameras, and asks about behavior
-toggles declared by the embodiment plugin, such as yam's `auto_start`, then
-writes `~/.config/aegon-robots/config.ini`. On a different rig, install its
-plugin instead and type its component names at the prompts; to write the config
-file by hand, see [the CLI guide](https://docs.aegonrobots.org/guide/cli/).
+toggles and numeric settings declared by the embodiment plugin, such as yam's
+`auto_start`, then writes `~/.config/aegon-robots/config.ini`. On a different
+rig, install its plugin instead and type its component names at the prompts; to
+write the config file by hand, see
+[the CLI guide](https://docs.aegonrobots.org/guide/cli/).
 
 The `molmoact2` policy is only a client: nothing moves until the MolmoAct2
 server is listening, and the server does not start itself or survive a

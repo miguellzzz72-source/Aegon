@@ -15,11 +15,20 @@ from pathlib import Path
 from statistics import mean
 from typing import TYPE_CHECKING, Any
 
-from aegon_robots.log import EvalLog, EvalResults, EvalSpec, EvalStats, SceneResult
+from aegon_robots.log import (
+    EvalLog,
+    EvalResults,
+    EvalSpec,
+    EvalStats,
+    SceneResult,
+    _json_safe_scene_metadata,
+)
 from aegon_robots.logging.json_log import _sanitize, _slug
+from aegon_robots.transcript import judgement_source
 
 if TYPE_CHECKING:
     from aegon_robots.rollout import TrialRecord
+    from aegon_robots.scene import Scene
     from aegon_robots.types import Action, Observation, StepResult
 
 
@@ -32,6 +41,7 @@ class _LiveScene:
     error: str | None = None
     epochs: list[dict[str, float]] = field(default_factory=list)
     operator_judgements: list[str | None] = field(default_factory=list)
+    judgement_sources: list[str | None] = field(default_factory=list)
     operator_notes: list[str | None] = field(default_factory=list)
     operator_messages: list[tuple[dict[str, Any], ...]] = field(default_factory=list)
     trial_metadata: list[dict[str, Any]] = field(default_factory=list)
@@ -60,6 +70,7 @@ class LiveLogSink:
         self.min_write_interval_s = min_write_interval_s
         self._clock = clock
         self.path: Path | None = None
+        self._finished = False
         self._disabled = False
         self._warned = False
         self._spec: EvalSpec | None = None
@@ -76,10 +87,25 @@ class LiveLogSink:
         self._started_clock = 0.0
         self._last_write_clock: float | None = None
         self._frames_dir: str | None = None
+        self._bound_scenes: dict[str, tuple[str | None, dict[str, Any]]] = {}
 
     def bind_frames_dir(self, frames_dir: str | None) -> None:
         """Bind the frame directory that every snapshot for the next run records."""
         self._frames_dir = frames_dir
+
+    def bind_scenes(self, scenes: Sequence[Scene]) -> None:
+        """Freeze scene identity for live snapshots before the next run starts.
+
+        Metadata is copied at bind time, so caller mutation during a run can
+        transiently diverge from the final log that replaces the snapshot.
+        """
+        self._bound_scenes = {
+            scene.id: (
+                scene.instruction,
+                _json_safe_scene_metadata(scene.metadata),
+            )
+            for scene in scenes
+        }
 
     def _disable(self, exc: Exception) -> None:
         """Warn once and turn all later hooks into no-ops for this run."""
@@ -96,6 +122,10 @@ class LiveLogSink:
         """Reset all run state and publish the first ``started`` snapshot."""
         self._disabled = False
         self._warned = False
+        if self.path is not None and not self._finished:
+            with suppress(OSError):
+                self.path.unlink(missing_ok=True)
+        self._finished = False
         try:
             self._spec = spec
             self._scenes = {}
@@ -126,6 +156,7 @@ class LiveLogSink:
             scene = self._scenes.setdefault(scene_id, _LiveScene(scene_id))
             scene.epochs.append({})
             scene.operator_judgements.append(None)
+            scene.judgement_sources.append(None)
             scene.operator_notes.append(None)
             scene.operator_messages.append(())
             scene.trial_metadata.append({})
@@ -176,6 +207,7 @@ class LiveLogSink:
             scene = self._current_scene
             index = self._current_index
             scene.operator_judgements[index] = record.operator_judgement
+            scene.judgement_sources[index] = judgement_source(record)
             scene.operator_notes[index] = record.operator_note
             scene.operator_messages[index] = tuple(
                 {
@@ -217,6 +249,7 @@ class LiveLogSink:
             del log
             if self.path is not None:
                 self.path.unlink(missing_ok=True)
+            self._finished = True
         except Exception as exc:
             self._disable(exc)
 
@@ -224,6 +257,9 @@ class LiveLogSink:
         """Freeze the mutable scene state with an updated active-trial marker."""
         samples: list[SceneResult] = []
         for scene in self._scenes.values():
+            bound_scene = self._bound_scenes.get(scene.scene_id)
+            instruction = bound_scene[0] if bound_scene is not None else None
+            scene_metadata = bound_scene[1] if bound_scene is not None else {}
             metadata = [dict(value) for value in scene.trial_metadata]
             if scene is self._current_scene and self._current_index is not None:
                 metadata[self._current_index] = {
@@ -236,8 +272,10 @@ class LiveLogSink:
                     reduced={},
                     epochs=tuple(scene.epochs),
                     error=scene.error,
-                    instruction=None,
+                    instruction=instruction,
+                    scene_metadata=dict(scene_metadata),
                     operator_judgements=tuple(scene.operator_judgements),
+                    judgement_sources=tuple(scene.judgement_sources),
                     operator_notes=tuple(scene.operator_notes),
                     operator_messages=tuple(scene.operator_messages),
                     trial_metadata=tuple(metadata),
