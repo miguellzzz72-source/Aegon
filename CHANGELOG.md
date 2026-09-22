@@ -46,6 +46,9 @@ All notable changes to this project are documented here. The format is based on
 
 ### Fixed
 
+- **Core:** Treat a failed Git working-tree status check as unknown provenance
+  instead of recording the bare commit SHA as clean ([#473](https://github.com/miguellzzz72-source/Aegon/issues/473)).
+
 - **CaP-X plugin (0.3.1):** Clamp motion targets and interpolated actions to
   the embodiment action bounds.
 
