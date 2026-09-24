@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -17,7 +18,7 @@ from aegon_robots_agent import LLMAgentPolicy
 from aegon_robots_agent._capture import WireCapture
 from aegon_robots_agent._llm import Provider
 from aegon_robots_agent._responses import ResponsesClient, _translate_content_parts
-from aegon_robots_agent.policy import AgentPolicyConfig
+from aegon_robots_agent.policy import AgentPolicyConfig, _evicted_view
 
 
 def _response(*output: dict[str, Any]) -> dict[str, Any]:
@@ -59,8 +60,8 @@ def _tool_call(call_id: str, name: str, arguments: str) -> dict[str, Any]:
     }
 
 
-def _client(handler: Any, **kwargs: Any) -> ResponsesClient:
-    provider = Provider(base_url="http://llm.test/v1", api_key="sk-test", model="m")
+def _client(handler: Any, *, model: str = "m", **kwargs: Any) -> ResponsesClient:
+    provider = Provider(base_url="http://llm.test/v1", api_key="sk-test", model=model)
     return ResponsesClient(provider, transport=httpx.MockTransport(handler), **kwargs)
 
 
@@ -180,6 +181,396 @@ def test_translates_history_tools_and_request_options() -> None:
 
 def test_unknown_content_part_is_ignored() -> None:
     assert _translate_content_parts([{"type": "vendor_extension", "value": "x"}]) == []
+
+
+@pytest.mark.parametrize("role", ["system", "developer"])
+@pytest.mark.parametrize("model", ["gpt-5.6-sol", "gpt-6-astra", "openai/gpt-6-astra"])
+def test_matches_instruction_and_elision_anchors_without_changing_history(
+    role: str, model: str
+) -> None:
+    bodies: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json=_response())
+
+    messages: list[dict[str, Any]] = [
+        {"role": role, "content": "control the robot"},
+        {"role": "user", "content": [{"type": "text", "text": "older elided observation"}]},
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "previous state"},
+                {"type": "text", "text": "[1 camera frame(s) elided]"},
+            ],
+            "cache_anchor": True,
+        },
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "current state"},
+                {"type": "image_url", "image_url": {"url": "data:image/png;base64,cG5n"}},
+            ],
+        },
+    ]
+    original = deepcopy(messages)
+    client = _client(handler, model=model)
+    client.complete(messages=messages, tools=[])
+    client.complete(messages=messages, tools=[])
+
+    body = bodies[0]
+    assert body["prompt_cache_options"] == {"mode": "explicit", "ttl": "30m"}
+    assert body["input"][0] == {
+        "role": role,
+        "content": [
+            {
+                "type": "input_text",
+                "text": "control the robot",
+                "prompt_cache_breakpoint": {"mode": "explicit"},
+            }
+        ],
+    }
+    assert body["input"][2]["content"] == [
+        {"type": "input_text", "text": "previous state"},
+        {
+            "type": "input_text",
+            "text": "[1 camera frame(s) elided]",
+            "prompt_cache_breakpoint": {"mode": "explicit"},
+        },
+    ]
+    assert body["input"][3] == {
+        "role": "user",
+        "content": [
+            {"type": "input_text", "text": "current state"},
+            {
+                "type": "input_image",
+                "image_url": "data:image/png;base64,cG5n",
+            },
+            {
+                "type": "input_text",
+                "text": "",
+                "prompt_cache_breakpoint": {"mode": "explicit"},
+            },
+        ],
+    }
+    assert json.dumps(body).count('"prompt_cache_breakpoint"') == 3
+    assert "cache_anchor" not in json.dumps(body)
+    assert messages == original
+    assert bodies[1] == body
+
+
+@pytest.mark.parametrize("model", ["gpt-4.1", "gpt-5.5", "o3", "custom-model", "gpt-60"])
+def test_older_and_unknown_models_keep_existing_caching_behavior(model: str) -> None:
+    bodies: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json=_response())
+
+    _client(handler, model=model).complete(
+        messages=[
+            {"role": "system", "content": "control the robot"},
+            {"role": "user", "content": "elided history", "cache_anchor": True},
+        ],
+        tools=[],
+    )
+    assert "prompt_cache_options" not in bodies[0]
+    assert bodies[0]["input"] == [
+        {"role": "system", "content": "control the robot"},
+        {"role": "user", "content": "elided history"},
+    ]
+
+
+def _marked_items(body: dict[str, Any]) -> list[int]:
+    return [
+        index
+        for index, item in enumerate(body["input"])
+        if isinstance(blocks := item.get("content", item.get("output")), list)
+        and any("prompt_cache_breakpoint" in block for block in blocks)
+    ]
+
+
+def test_append_only_reuse_survives_nudges_without_marker_accumulation() -> None:
+    bodies: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json=_response())
+
+    client = _client(handler, model="gpt-6-astra")
+    messages: list[dict[str, Any]] = [{"role": "system", "content": "instructions"}]
+    for turn in range(25):
+        messages.append({"role": "user", "content": f"observation or nudge {turn}"})
+        client.complete(messages=messages, tools=[])
+    assert _marked_items(bodies[0]) == [0, 1]
+    assert _marked_items(bodies[1]) == [0, 1, 2]
+    assert _marked_items(bodies[2]) == [0, 2, 3]
+    assert _marked_items(bodies[-1]) == [0, 24, 25]
+    assert all(isinstance(item["content"], list) for item in bodies[-1]["input"])
+    assert "prompt_cache_breakpoint" not in json.dumps(messages)
+
+
+def test_eviction_retains_only_unchanged_prefixes_and_moves_the_anchor() -> None:
+    bodies: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json=_response())
+
+    client = _client(handler, model="gpt-6-astra")
+    messages: list[dict[str, Any]] = [{"role": "system", "content": "instructions"}]
+    for turn in range(4):
+        messages.append(
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": f"state {turn}"},
+                    {"type": "text", "text": "camera 'top':"},
+                    {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{turn}"}},
+                ],
+            }
+        )
+        client.complete(messages=_evicted_view(messages, 1, mark_anchor=True), tools=[])
+    assert [_marked_items(body) for body in bodies] == [
+        [0, 1],
+        [0, 1, 2],
+        [0, 1, 2, 3],
+        [0, 2, 3, 4],
+    ]
+    assert bodies[-1]["input"][-1]["content"][-2]["type"] == "input_image"
+    assert bodies[-1]["input"][-1]["content"][-1]["text"] == ""
+    # Changing an early prefix invalidates later entries, even if their own blocks match.
+    messages[1]["content"][0]["text"] = "corrected state"
+    client.complete(messages=_evicted_view(messages, 1, mark_anchor=True), tools=[])
+    assert _marked_items(bodies[-1]) == [0, 3, 4]
+    assert all(len(_marked_items(body)) <= 4 for body in bodies)
+
+
+def test_full_image_history_preserves_images_and_reuses_previous_image_endpoint() -> None:
+    bodies: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json=_response())
+
+    client = _client(handler, model="gpt-6-astra")
+    messages: list[dict[str, Any]] = [{"role": "system", "content": "instructions"}]
+    urls = [f"data:image/png;base64,{turn}" for turn in range(4)]
+    for url in urls:
+        messages.append(
+            {"role": "user", "content": [{"type": "image_url", "image_url": {"url": url}}]}
+        )
+        client.complete(messages=messages, tools=[])
+    assert [_marked_items(body) for body in bodies] == [[0, 1], [0, 1, 2], [0, 2, 3], [0, 3, 4]]
+    assert [item["content"][0]["image_url"] for item in bodies[-1]["input"][1:]] == urls
+    assert "prompt_cache_breakpoint" not in json.dumps(messages)
+
+
+@pytest.mark.parametrize("role", ["user", "tool"])
+@pytest.mark.parametrize("model", ["gpt-6-astra", "gpt-4.1"])
+def test_image_endpoints_keep_empty_text_anchor_after_marker_moves(role: str, model: str) -> None:
+    bodies: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json=_response())
+
+    content = (
+        [{"type": "image_url", "image_url": {"url": "data:image/png;base64,cG5n"}}]
+        if role == "user"
+        else [{"type": "input_image", "image_url": "data:image/png;base64,cG5n"}]
+    )
+    messages: list[dict[str, Any]] = [{"role": role, "content": content}]
+    if role == "tool":
+        messages[0]["tool_call_id"] = "capture"
+    original = deepcopy(messages)
+    client = _client(handler, model=model)
+    for turn in range(3):
+        client.complete(messages=messages, tools=[])
+        messages.append({"role": "user", "content": f"next observation {turn}"})
+    field = "content" if role == "user" else "output"
+    first = bodies[0]["input"][0][field]
+    if model == "gpt-6-astra":
+        assert first == [
+            {"type": "input_image", "image_url": "data:image/png;base64,cG5n"},
+            {"type": "input_text", "text": "", "prompt_cache_breakpoint": {"mode": "explicit"}},
+        ]
+        assert bodies[1]["input"][0][field] == first
+        assert bodies[2]["input"][0][field] == [first[0], {"type": "input_text", "text": ""}]
+        assert [_marked_items(body) for body in bodies] == [[0], [0, 1], [1, 2]]
+    else:
+        assert first == [{"type": "input_image", "image_url": "data:image/png;base64,cG5n"}]
+    assert messages[:1] == original
+
+
+@pytest.mark.parametrize("retry", [False, True])
+def test_tool_tail_normalization_keeps_previous_output_eligible_for_reuse(retry: bool) -> None:
+    bodies: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        if retry and len(bodies) == 1:
+            return httpx.Response(429, text="retry")
+        return httpx.Response(200, json=_response())
+
+    client = _client(handler, model="gpt-6-astra", backoff_s=0)
+    messages: list[dict[str, Any]] = [
+        {"role": "system", "content": "instructions"},
+        {"role": "tool", "tool_call_id": "one", "content": "first result"},
+        {"role": "tool", "tool_call_id": "two", "content": "second result"},
+    ]
+    original = deepcopy(messages)
+    client.complete(messages=messages, tools=[])
+    if retry:
+        assert bodies[0] == bodies[1]
+        bodies.pop(0)
+    messages.append({"role": "user", "content": "try another call"})
+    client.complete(messages=messages, tools=[])
+    assert _marked_items(bodies[0]) == [0, 2]
+    assert _marked_items(bodies[1]) == [0, 2, 3]
+    assert bodies[1]["input"][1]["output"] == [{"type": "input_text", "text": "first result"}]
+    assert bodies[0]["input"][2] == bodies[1]["input"][2]
+    assert messages[:3] == original
+
+
+@pytest.mark.parametrize("changed", ["tools", "effort", "temperature"])
+def test_cache_settings_changes_invalidate_prior_endpoints(changed: str) -> None:
+    bodies: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json=_response())
+
+    client = _client(handler, model="gpt-6-astra")
+    messages: list[dict[str, Any]] = [
+        {"role": "system", "content": "instructions"},
+        {"role": "user", "content": "A"},
+    ]
+    client.complete(messages=messages, tools=[], reasoning_effort="low")
+    messages.append({"role": "user", "content": "B"})
+    tools = [{"function": {"name": "move", "description": "move", "parameters": {}}}]
+    client.complete(
+        messages=messages,
+        tools=tools if changed == "tools" else [],
+        reasoning_effort="high" if changed == "effort" else "low",
+        temperature=0.2 if changed == "temperature" else None,
+    )
+    assert _marked_items(bodies[-1]) == [0, 2]
+
+
+@pytest.mark.parametrize("failure", ["http", "failed", "incomplete"])
+def test_unsuccessful_requests_do_not_add_prefix_candidates(failure: str) -> None:
+    bodies: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        if len(bodies) == 2:
+            if failure == "http":
+                return httpx.Response(400, text="rejected")
+            return httpx.Response(200, json={"status": failure, "output": []})
+        return httpx.Response(200, json=_response())
+
+    client = _client(handler, model="gpt-6-astra")
+    messages: list[dict[str, Any]] = [
+        {"role": "system", "content": "instructions"},
+        {"role": "user", "content": "A"},
+    ]
+    client.complete(messages=messages, tools=[])
+    messages.append({"role": "user", "content": "B"})
+    if failure == "incomplete":
+        client.complete(messages=messages, tools=[])
+    else:
+        with pytest.raises(RuntimeError):
+            client.complete(messages=messages, tools=[])
+    messages.append({"role": "user", "content": "C"})
+    client.complete(messages=messages, tools=[])
+    assert _marked_items(bodies[-1]) == [0, 1, 3]
+
+
+def test_cache_retry_body_is_stable_and_reset_drops_old_candidates() -> None:
+    bodies: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        if len(bodies) == 1:
+            return httpx.Response(429, text="retry")
+        return httpx.Response(200, json=_response())
+
+    client = _client(handler, model="gpt-6-astra", backoff_s=0)
+    messages: list[dict[str, Any]] = [
+        {"role": "system", "content": "instructions"},
+        {"role": "user", "content": "A"},
+    ]
+    client.complete(messages=messages, tools=[])
+    assert bodies[0] == bodies[1]
+    client._reset_cache_tracking()
+    messages.append({"role": "user", "content": "B"})
+    client.complete(messages=messages, tools=[])
+    assert _marked_items(bodies[-1]) == [0, 2]
+
+
+def test_unsupported_assistant_tail_does_not_get_a_marker() -> None:
+    bodies: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json=_response())
+
+    _client(handler, model="gpt-6-astra").complete(
+        messages=[{"role": "assistant", "content": "unchanged assistant text"}], tools=[]
+    )
+    assert _marked_items(bodies[0]) == []
+    assert bodies[0]["input"] == [{"role": "assistant", "content": "unchanged assistant text"}]
+
+
+def test_policy_reset_clears_candidates_even_for_identical_scene_content() -> None:
+    bodies: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json=_response())
+
+    policy = LLMAgentPolicy(
+        model="gpt-6-astra",
+        base_url="http://llm.test/v1",
+        wire="responses",
+        transport=httpx.MockTransport(handler),
+        env={},
+    )
+    policy.bind(CubePickEmbodiment().info)
+    scene = Scene(id="same", instruction="same goal")
+    policy.reset(scene)
+    policy._messages.append({"role": "user", "content": "A"})
+    policy._client.complete(messages=policy._messages, tools=[])
+    assert _marked_items(bodies[-1]) == [0, 2]
+    policy.reset(scene)
+    policy._messages.extend([{"role": "user", "content": "A"}, {"role": "user", "content": "B"}])
+    policy._client.complete(messages=policy._messages, tools=[])
+    assert _marked_items(bodies[-1]) == [0, 3]
+
+
+@pytest.mark.parametrize(
+    "messages, expected",
+    [
+        ([], []),
+        ([{"role": "system", "content": "instructions"}], [0]),
+        ([{"role": "user", "content": "elided", "cache_anchor": True}], [0]),
+        ([{"role": "user", "content": []}], []),
+    ],
+)
+def test_coincident_or_absent_cache_targets_are_not_duplicated(
+    messages: list[dict[str, Any]], expected: list[int]
+) -> None:
+    bodies: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json=_response())
+
+    client = _client(handler, model="gpt-6-astra")
+    for _ in range(2):
+        client.complete(messages=messages, tools=[])
+    assert [_marked_items(body) for body in bodies] == [expected, expected]
 
 
 def test_capture_history_keeps_function_outputs_in_call_order_before_images() -> None:
@@ -323,7 +714,8 @@ def test_cache_miss_synthesizes_tool_call_only_turn_without_null_message() -> No
     assert not any("content" in item and item["content"] is None for item in bodies[0]["input"])
 
 
-def test_replays_all_raw_items_once_before_function_output() -> None:
+@pytest.mark.parametrize("model", ["m", "gpt-6-astra"])
+def test_replays_all_raw_items_once_before_function_output(model: str) -> None:
     reasoning = {
         "id": "rs_1",
         "type": "reasoning",
@@ -339,7 +731,7 @@ def test_replays_all_raw_items_once_before_function_output() -> None:
         requests.append(json.loads(request.content))
         return httpx.Response(200, json=responses.pop(0))
 
-    client = _client(handler)
+    client = _client(handler, model=model)
     first = client.complete(messages=[{"role": "user", "content": "move"}], tools=[])
     client.complete(
         messages=[
@@ -352,10 +744,19 @@ def test_replays_all_raw_items_once_before_function_output() -> None:
 
     replay = requests[1]["input"]
     assert replay[1:4] == [reasoning, message, call]
+    expected_output: Any = "moved"
+    if model == "gpt-6-astra":
+        expected_output = [
+            {
+                "type": "input_text",
+                "text": "moved",
+                "prompt_cache_breakpoint": {"mode": "explicit"},
+            }
+        ]
     assert replay[4] == {
         "type": "function_call_output",
         "call_id": "call_move",
-        "output": "moved",
+        "output": expected_output,
     }
     assert replay.count(reasoning) == 1
     assert replay.count(message) == 1
