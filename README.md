@@ -24,6 +24,7 @@ If you know [Inspect AI](https://inspect.aisi.org.uk/), this is that for robotic
 
 [**Documentation**](https://docs.aegonrobots.org/) ·
 [Quickstart](https://docs.aegonrobots.org/guide/quickstart/) ·
+[Rig reference](https://docs.aegonrobots.org/guide/rig-reference/) ·
 [Concepts](https://docs.aegonrobots.org/guide/concepts/) ·
 [For LLMs](https://docs.aegonrobots.org/llms.txt)
 
