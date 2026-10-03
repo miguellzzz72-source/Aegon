@@ -56,6 +56,8 @@ All notable changes to this project are documented here. The format is based on
 
 ### Fixed
 
+- **CLI:** Terminate the `ffmpeg` subprocess, close stdin, wait for exit, and unlink partial output if video encoding is interrupted by an escaping exception (e.g. `KeyboardInterrupt`, `MemoryError`) ([#508](https://github.com/miguellzzz72-source/Aegon/issues/508)).
+
 - **Core:** Treat a failed Git working-tree status check as unknown provenance
   instead of recording the bare commit SHA as clean ([#473](https://github.com/miguellzzz72-source/Aegon/issues/473)).
 
