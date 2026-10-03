@@ -364,7 +364,7 @@ rig; replace the three camera paths with your rig's V4L2 color nodes
 mkdir -p ~/.config/aegon-robots && cat > ~/.config/aegon-robots/config.ini <<'EOF'
 [defaults]
 policy = molmoact2        # from the aegon-robots-yam plugin
-embodiment = yam_arms     # same plugin; cameras configured below
+embodiment = yam_arms     # from the aegon-robots-yam plugin; cameras configured below
 scorer = success_at_end
 max_steps = 1200          # 120 s at 10 Hz
 rerun = true              # live viewer of cameras/state/actions each run
