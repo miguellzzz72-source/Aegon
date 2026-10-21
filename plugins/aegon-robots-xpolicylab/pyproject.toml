@@ -7,7 +7,7 @@ name = "aegon-robots-xpolicylab"
 version = "0.1.0"
 description = "XPolicyLab policy adapter for Aegon Robots — evaluate any XPolicyLab-served VLA policy (π0, GR00T, OpenVLA-OFT, RDT, ACT, ...) with Aegon Robots."
 dynamic = ["readme"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "Aegon Robots contributors" }]
 keywords = ["robotics", "xpolicylab", "vla", "policy-server", "aegon_robots", "evaluation"]

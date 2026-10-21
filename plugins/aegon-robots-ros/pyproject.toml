@@ -7,7 +7,7 @@ name = "aegon-robots-ros"
 version = "0.1.0"
 description = "ROS embodiment adapter for Aegon Robots over the rosbridge websocket protocol."
 dynamic = ["readme"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "Aegon Robots contributors" }]
 keywords = ["robotics", "ros", "rosbridge", "aegon_robots", "vla", "evaluation"]
