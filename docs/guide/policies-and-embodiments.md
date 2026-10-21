@@ -5,9 +5,9 @@ inheritance required), or subclass the convenience base classes.
 
 ## A policy (VLA)
 
-A [`Policy`](/api/#aegon_robots.policy.Policy) maps an observation to an
-[`ActionChunk`](/api/#aegon_robots.types.ActionChunk). It declares a
-[`PolicyInfo`](/api/#aegon_robots.policy.PolicyInfo) (the action space it emits and the
+A [`Policy`](../../src/aegon_robots/policy.py) maps an observation to an
+[`ActionChunk`](../../src/aegon_robots/types.py). It declares a
+[`PolicyInfo`](../../src/aegon_robots/policy.py) (the action space it emits and the
 observations it requires) used for compatibility checking.
 
 ```python
@@ -50,8 +50,8 @@ frames. Temporal concerns (history, smoothing, ensembling) live in a
 
 ## An embodiment (robot or sim)
 
-An [`Embodiment`](/api/#aegon_robots.embodiment.Embodiment) produces observations and executes
-actions. It declares an [`EmbodimentInfo`](/api/#aegon_robots.embodiment.EmbodimentInfo) with its
+An [`Embodiment`](../../src/aegon_robots/embodiment.py) produces observations and executes
+actions. It declares an [`EmbodimentInfo`](../../src/aegon_robots/embodiment.py) with its
 spaces, native control rate, and opt-in capability flags.
 
 ```python
@@ -97,7 +97,7 @@ runs alike. Do **not** ask your own verdict prompt in the embodiment and
 terminate with a definitive `"success"`/`"failure"`: that suppresses the
 framework prompt and locks the run out of partial/skip verdicts and notes.
 
-Lifecycle: [`eval`](/api/#aegon_robots.eval.eval) closes what it resolves. An
+Lifecycle: [`eval`](../../src/aegon_robots/eval.py) closes what it resolves. An
 embodiment looked up by registry name is closed when the run finishes (even
 on a halt). If you construct the embodiment object yourself, you own it: call
 `close()` yourself when you are done.
@@ -109,13 +109,13 @@ human-in-the-loop reset, wall-clock control. Simulators opt into more via
 `capabilities` (`SEEDABLE`, `AUTO_RESET`, `PRIVILEGED_SUCCESS`, `RENDERABLE`, …).
 A sim may put privileged success into `StepResult.info` for a scorer to read; a
 real robot typically relies on an operator verdict
-([`operator_scorer`](/api/#aegon_robots.scorer.operator_scorer)) or a learned classifier.
+([`operator_scorer`](../../src/aegon_robots/scorer.py)) or a learned classifier.
 
 ## Compatibility
 
 If the policy's action dimension/semantics or required observations don't match
-the embodiment, [`eval`](/api/#aegon_robots.eval.eval) raises a
-[`CompatibilityError`](/api/#aegon_robots.errors.CompatibilityError) before any rollout. Use `remap=` to
+the embodiment, [`eval`](../../src/aegon_robots/eval.py) raises a
+[`CompatibilityError`](../../src/aegon_robots/errors.py) before any rollout. Use `remap=` to
 alias differing camera/state key names:
 
 ```python

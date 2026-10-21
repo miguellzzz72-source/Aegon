@@ -1,6 +1,6 @@
 # Command-line interface
 
-The `aegon_robots` CLI wraps the registry and [`eval`](/api/#aegon_robots.eval.eval).
+The `aegon_robots` CLI wraps the registry and [`eval`](../../src/aegon_robots/eval.py).
 The command is installed as `aegon-robots`, with `aegon-robot` as an alias
 for the common typo; both run the same CLI.
 
@@ -483,7 +483,7 @@ evaluation use the same value so the initial peek matches epoch zero.
 
 Run several registered tasks against one resolved policy/embodiment pair in a
 single invocation — the CLI counterpart of
-[`eval_set`](/api/#aegon_robots.eval.eval_set). Task names are matched exactly, or
+[`eval_set`](../../src/aegon_robots/eval.py). Task names are matched exactly, or
 by shell-quoted `fnmatch` glob (entry-point discovery namespaces tasks as
 `<benchmark>/<key>`, so a benchmark name is a ready-made prefix):
 
@@ -578,7 +578,7 @@ aegon-robots doctor --embodiment my_arms
 
 ## `aegon-robots inspect`
 
-Print a summary of a saved [`EvalLog`](/api/#aegon_robots.log.EvalLog):
+Print a summary of a saved [`EvalLog`](../../src/aegon_robots/log.py):
 
 ```bash
 aegon-robots inspect logs/cubepick-reach_xxxx.json
@@ -615,7 +615,7 @@ aegon-robots inspect logs/cubepick-reach_xxxx.json --transcript
 
 ## `aegon-robots summarize`
 
-Distill a saved [`EvalLog`](/api/#aegon_robots.log.EvalLog) into a markdown
+Distill a saved [`EvalLog`](../../src/aegon_robots/log.py) into a markdown
 learnings file:
 
 ```bash
@@ -669,7 +669,7 @@ details and limits live in the plugin READMEs linked above.
 
 ## `aegon-robots view`
 
-Render a saved [`EvalLog`](/api/#aegon_robots.log.EvalLog) as a self-contained HTML
+Render a saved [`EvalLog`](../../src/aegon_robots/log.py) as a self-contained HTML
 report:
 
 ```bash

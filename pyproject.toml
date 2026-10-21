@@ -44,12 +44,10 @@ dev = [
     "mypy>=1.11",
     "pre-commit>=3.5",
     "towncrier>=24.7",
-    "aegon-robots[docs]",
     # numpy 2.5's type stubs use 3.12-only syntax that mypy (python_version 3.10)
     # rejects; pin the 2.4.x line for a deterministic dev/CI gate (runtime is free).
     "numpy<2.5",
 ]
-docs = ["griffe>=1.0"]
 all = ["aegon-robots[rerun]"]
 
 [project.scripts]
@@ -59,7 +57,7 @@ aegon-robot = "aegon_robots.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/miguellzzz72-source/Aegon"
-Documentation = "https://docs.aegonrobots.org/"
+Documentation = "https://github.com/miguellzzz72-source/Aegon/tree/main/docs"
 Repository = "https://github.com/miguellzzz72-source/Aegon"
 Issues = "https://github.com/miguellzzz72-source/Aegon/issues"
 
@@ -107,7 +105,7 @@ python_version = "3.10"
 strict = true
 warn_unreachable = true
 disallow_untyped_defs = true
-files = ["src/aegon_robots", "tests", "scripts/gen_api_docs.py"]
+files = ["src/aegon_robots", "tests"]
 
 [[tool.mypy.overrides]]
 module = ["rerun.*"]
