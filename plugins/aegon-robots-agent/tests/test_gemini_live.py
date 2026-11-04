@@ -16,7 +16,7 @@ from websockets.sync.server import ServerConnection
 import aegon_robots_agent._gemini_live as live_module
 from aegon_robots.errors import ConfigError
 from aegon_robots.mock import CubePickEmbodiment
-from aegon_robots.rollout import TrialRecord
+from aegon_robots.rollout import Record
 from aegon_robots.scene import Scene
 from aegon_robots_agent import GeminiLiveClient, LLMAgentPolicy
 from aegon_robots_agent._capture import WireCapture
@@ -382,8 +382,8 @@ def test_policy_text_turn_takes_existing_nudge_path_end_to_end(
 
     chunk = policy.act(embodiment.reset(scene, seed=0))
 
-    assert chunk.actions[0].meta["request_stop"] is True
-    assert chunk.actions[0].meta["stop_reason"] == "done"
+    assert chunk.terminal is not None
+    assert getattr(chunk.terminal, "kind", None) == "done"
     assert any(
         message.get("clientContent", {}).get("turns", [{}])[0].get("parts", [{}])[0].get("text")
         == "Respond with exactly one tool call."
@@ -728,7 +728,7 @@ def test_policy_trial_end_closes_and_next_trial_reopens_lazily(
     assert isinstance(policy._client, GeminiLiveClient)
     policy._client.complete(_messages(_observation("same")), [])
     policy.on_trial_end(
-        TrialRecord(scene_id="s0", epoch=0, seed=0, status="success"),
+        Record(scene_id="s0", epoch=0, seed=0, status="success"),
         str(tmp_path),
         "run",
     )
@@ -757,7 +757,7 @@ def test_trial_end_is_clean_when_server_is_already_gone(
     server.stop()
 
     policy.on_trial_end(
-        TrialRecord(scene_id="s0", epoch=0, seed=0, status="success"),
+        Record(scene_id="s0", epoch=0, seed=0, status="success"),
         str(tmp_path),
         "run",
     )

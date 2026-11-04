@@ -7,14 +7,14 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from aegon_robots.approver import AutoApprover
+from aegon_robots.action_manager import DefaultActionManager
 from aegon_robots.console import ConsolePoll, EndRequest, OperatorInput
-from aegon_robots.controller import DefaultController
 from aegon_robots.errors import EmbodimentFault, _CancelledTrial
+from aegon_robots.guard import PassThroughGuard
 from aegon_robots.logging.sink import LogSink, NullSink
 from aegon_robots.mock import CubePickEmbodiment
 from aegon_robots.policy import PolicyConfig, PolicyInfo
-from aegon_robots.rollout import TrialRecord, rollout
+from aegon_robots.rollout import Record, rollout
 from aegon_robots.scene import Scene
 from aegon_robots.session import OperatorSession
 from aegon_robots.spaces import ActionSemantics, Box
@@ -224,7 +224,7 @@ def _run(
     max_steps: int,
     sink: LogSink | None = None,
     operator_input: OperatorInput | None = None,
-) -> TrialRecord:
+) -> Record:
     return rollout(
         policy,
         embodiment,
@@ -232,8 +232,8 @@ def _run(
         max_steps=max_steps,
         seed=0,
         epoch=0,
-        controller=DefaultController(),
-        approver=AutoApprover(),
+        action_manager=DefaultActionManager(),
+        guard=PassThroughGuard(),
         sink=sink or NullSink(),
         operator_input=operator_input,
     )

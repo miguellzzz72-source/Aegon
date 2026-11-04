@@ -7,12 +7,12 @@ from typing import Any
 
 import pytest
 
-from aegon_robots.approver import AutoApprover
-from aegon_robots.controller import DefaultController
+from aegon_robots.action_manager import DefaultActionManager
 from aegon_robots.eval import _Broadcast
+from aegon_robots.guard import PassThroughGuard
 from aegon_robots.logging.sink import LogSink, NullSink
 from aegon_robots.mock import CubePickEmbodiment, ScriptedPolicy
-from aegon_robots.rollout import TrialRecord, rollout
+from aegon_robots.rollout import Record, rollout
 from aegon_robots.scene import Scene
 from aegon_robots.types import Action, Observation, StepResult
 
@@ -70,7 +70,7 @@ class _RecordingSink(NullSink):
         self.order.append(("step", t))
 
 
-def _run(policy: ScriptedPolicy, sink: LogSink, *, max_steps: int = 3) -> TrialRecord:
+def _run(policy: ScriptedPolicy, sink: LogSink, *, max_steps: int = 3) -> Record:
     return rollout(
         policy,
         CubePickEmbodiment(),
@@ -78,8 +78,8 @@ def _run(policy: ScriptedPolicy, sink: LogSink, *, max_steps: int = 3) -> TrialR
         max_steps=max_steps,
         seed=0,
         epoch=0,
-        controller=DefaultController(),
-        approver=AutoApprover(),
+        action_manager=DefaultActionManager(),
+        guard=PassThroughGuard(),
         sink=sink,
     )
 

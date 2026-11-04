@@ -17,7 +17,7 @@ from aegon_robots import eval_set as ir_eval_set
 from aegon_robots.grader import _DEFAULT_RUBRIC, _PREFLIGHT_PROMPT, Grader, vlm_grader
 from aegon_robots.log import read_eval_log
 from aegon_robots.mock import CubePickEmbodiment, ScriptedPolicy
-from aegon_robots.rollout import TrialRecord
+from aegon_robots.rollout import Record
 from aegon_robots.scene import Scene
 from aegon_robots.scorer import success_at_end
 from aegon_robots.task import Task
@@ -51,7 +51,7 @@ class _PlainGrader:
 
     name = "plain"
 
-    def grade(self, record: TrialRecord, scene: Scene) -> None:
+    def grade(self, record: Record, scene: Scene) -> None:
         """Stamp a verdict without exposing any configuration."""
         del scene
         record.operator_judgement = "success"

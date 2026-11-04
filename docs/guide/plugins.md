@@ -119,7 +119,7 @@ embodiments, and attended operator input:
 - [`aegon-robots-capx`](https://github.com/miguellzzz72-source/Aegon/tree/main/plugins/aegon-robots-capx):
   evaluate CaP-X-style code-as-policy agents against a joint-space embodiment.
   Model-generated Python calls separately served SAM3, Contact-GraspNet, and
-  Pyroki helpers, then queues approver-checked joint targets behind `--policy
+  Pyroki helpers, then queues guard-checked joint targets behind `--policy
   capx`.
 - [`aegon-robots-voice`](https://github.com/miguellzzz72-source/Aegon/tree/main/plugins/aegon-robots-voice):
   transcribe local microphone speech into feedback during an attended run with
