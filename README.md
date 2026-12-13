@@ -1,7 +1,3 @@
-<div align="center">
-
-<img src="docs/assets/aegon-github-readme-banner.png" alt="AEGON" width="720">
-
 # Aegon Robots
 
 ### An open-source evaluation framework for physical AI
