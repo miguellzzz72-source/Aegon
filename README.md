@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/miguellzzz72-source/Aegon/main/docs/assets/aegon-robots-logo.svg" alt="Aegon Robots logo — a line-art robot inspecting a dot through a magnifying lens" width="160">
+<img src="docs/assets/aegon-logo.png" alt="AEGON" width="240">
 
 # Aegon Robots
 
