@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/aegon-logo-futurista.png" alt="AEGON" width="600">
+<img src="docs/assets/aegon-github-readme-banner.png" alt="AEGON" width="720">
 
 # Aegon Robots
 
