@@ -804,6 +804,27 @@ aegon-robots score logs/run.json
 aegon-robots analyze terminations logs/*.json
 ```
 
+## `aegon-robots compare`
+
+`compare BASELINE CANDIDATE` pairs two saved logs scene by scene and prints,
+for every rubric both runs scored, the mean difference, its bootstrap interval
+and the exact sign test's p-value. It returns no verdict: a margin is a team's
+decision, so the verdict lives in `aegon-robots-gate check` (see
+[Regression gate](regression-gate.md)).
+
+```bash
+aegon-robots compare logs/baseline.json logs/candidate.json
+aegon-robots compare logs/baseline.json logs/candidate.json --rubric success --json
+```
+
+The difference is oriented so that positive is better. `--lower-is-better`
+flips it for a metric such as episode length. A scene whose reduction is missing
+or `None` is reported as unscored, never reconstructed from its raw trials, and
+`--json` prints the same numbers for a script.
+
+Below six paired scenes (at the default `--alpha`) the interval looks narrower
+than the evidence justifies, and the command says so.
+
 ## `aegon-robots --version`
 
 ```bash

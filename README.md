@@ -1,31 +1,134 @@
-# Aegon Robots
-
-### An open-source evaluation framework for physical AI
-
-Define a robotics benchmark once, then run any policy (LLM agent, VLA) against
-any compatible embodiment (a real arm or humanoid, or a simulator) with
-auditable logs (grader scores, LLM transcript, full config) and first-class
-[Rerun](https://github.com/rerun-io/rerun) visualization.
-
-If you know [Inspect AI](https://inspect.aisi.org.uk/), this is that for robotics.
-
-![Status: stable](https://img.shields.io/badge/status-stable-brightgreen)
-[![CI](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml/badge.svg)](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.11%E2%80%933.13-blue)](https://github.com/miguellzzz72-source/Aegon)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Typed](https://img.shields.io/badge/typed-mypy%20strict-blue)](https://github.com/miguellzzz72-source/Aegon)
-[![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml)
-[![Docs coverage](https://img.shields.io/badge/public%20docstrings-100%25-brightgreen)](https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml)
-
-[**Documentation**](https://github.com/miguellzzz72-source/Aegon/tree/main/docs) ·
-[Quickstart](https://github.com/miguellzzz72-source/Aegon/blob/main/docs/guide/quickstart.md) ·
-[Rig reference](https://github.com/miguellzzz72-source/Aegon/blob/main/docs/guide/rig-reference.md) ·
-[Concepts](https://github.com/miguellzzz72-source/Aegon/blob/main/docs/guide/concepts.md)
-
+<div align="center">
+  <img src="docs/assets/aegon-wordmark.png" alt="Aegon Robots" width="340" />
+  <h1>Aegon Robots</h1>
+  <p><strong>The evaluation infrastructure for Physical AI.</strong></p>
+  <p>
+    Define a benchmark once. Evaluate any compatible policy against any compatible
+    embodiment. Record every execution, explain every failure, and measure whether
+    the next version is actually better.
+  </p>
+  <p>
+    <a href="docs/README.md"><strong>Documentation</strong></a> ·
+    <a href="docs/guide/quickstart.md">Quickstart</a> ·
+    <a href="docs/guide/regression-gate.md">Regression gate</a> ·
+    <a href="CONTRIBUTING.md">Contributing</a>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/status-stable-brightgreen" alt="Status" />
+    <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue" alt="Python" />
+    <img src="https://img.shields.io/badge/license-MIT-green" alt="License" />
+    <img src="https://img.shields.io/badge/mypy-strict-blue" alt="Strict typing" />
+    <img src="https://img.shields.io/badge/coverage-100%25-brightgreen" alt="Coverage" />
+  </p>
+  <p>
+    <a href="https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml">
+      <img src="https://github.com/miguellzzz72-source/Aegon/actions/workflows/ci.yml/badge.svg" alt="CI" />
+    </a>
+  </p>
 </div>
 
-> [!NOTE]
-> This project is in early development. The API may change between releases, so pin a version before depending on it.
+---
+
+Intelligent machines are moving out of the browser and into the physical world.
+Vision-language-action models, robot policies, and autonomous systems can now
+act on real objects. Measuring that behavior is a different problem from
+building it: a benchmark has to survive a change of robot, a change of model,
+and a change of scene, while keeping the evidence that explains what happened.
+
+Aegon Robots is an open-source evaluation framework built for that problem. If
+you know [Inspect AI](https://inspect.aisi.org.uk/), this is the same idea for
+robotics: a small set of composable primitives, an immutable record of every
+run, and tooling that reads those records instead of rewriting them.
+
+## Built for the entire evaluation lifecycle
+
+- **Evaluate any compatible policy:** LLMs, vision-language-action models, and custom controllers behind one policy
+  interface. A policy change does not require a benchmark change.
+
+- **Across different embodiments:** The task describes what to do; the embodiment decides how actions reach the
+  world. Move between arms, humanoids, and simulators without rewriting scenes.
+
+- **Reproducible evaluations:** Scenes, epochs, seeds, scores, and configuration go into one versioned log. A
+  number published today can be re-derived months later.
+
+- **Understand every execution:** Inspect logs, follow runs live in Rerun, replay recorded trials, and annotate a
+  verdict after the fact without touching the original record.
+
+- **Compare changes honestly:** Paired scene-by-scene comparison, explicit margins, comparability checks, and
+  a CI gate that blocks the merge when a policy gets worse.
+
+- **Extensible by design:** Policies, embodiments, tasks, scorers, guards, analyzers, and benchmarks are
+  registered components. Concrete robots and models live in separate plugin
+  packages, so the core stays independent of any one stack.
+
+## How it works
+
+Aegon Robots separates the intelligence being evaluated from the physical
+system executing it.
+
+```mermaid
+flowchart TB
+    T["Task<br/>scenes, rubrics, horizon"] --> E["Evaluation engine"]
+    P["Policy<br/>LLM, VLA, custom controller"] --> E
+    B["Embodiment<br/>robot or simulator"] --> E
+
+    E --> L["Immutable EvalLog<br/>scores, records, provenance"]
+
+    L --> V["Rerun and HTML viewer"]
+    L --> A["Analyzers and re-scoring"]
+    L --> C["Paired comparison and regression gate"]
+```
+
+| Primitive | Responsibility |
+| --- | --- |
+| `Policy` | The intelligence making decisions |
+| `Embodiment` | The robot or simulator executing actions |
+| `Task` | What to evaluate: scenes, rubrics, budget |
+| `Scene` | One initial condition of the world |
+| `Scorer` | Measures a recorded trial against a rubric |
+| `EvalLog` | The reproducible record of a run |
+| `Analyzer` | Reads records and reports without changing them |
+
+The rule underneath all of it: **the benchmark must not depend on the model or
+robot being evaluated**. That is what makes results reusable across stacks and
+comparable across versions.
+
+## See what your robot actually does
+
+A score is only useful when you can inspect the execution behind it. Aegon
+Robots records camera frames, actions, events, and per-trial verdicts, and
+streams them to [Rerun](https://github.com/rerun-io/rerun) while a run is live.
+
+- Live observation and action streams
+- Recorded execution streams with synchronized cameras and state
+- Structured trial records and full policy transcripts
+- Post-run annotations with provenance, and re-scoring from those annotations
+- HTML reports for browsing an accumulated set of logs
+
+## From runs to engineering workflows
+
+Available today:
+
+- **Experiment tracking** through versioned benchmarks, per-run provenance, and
+  metric history rebuilt from the logs themselves.
+- **Regression testing** through paired scene-by-scene comparison, explicit
+  margins, safety rubrics with zero tolerance, and a CI gate with exit codes
+  `0`/`1`/`2`/`3` for not worse, regressed, not comparable, and inconclusive.
+- **Failure intelligence** through grouping failed trials by rubric, termination
+  reason, and guard intervention, plus versioned regression suites that keep a
+  fixed failure as its own test.
+- **Continuous evaluation** through a pull-request workflow that evaluates a
+  candidate in simulation and a self-test job that proves the gate still
+  rejects a deliberately worse policy.
+
+On the roadmap:
+
+- Experiment comparison across arbitrary selected runs, not only against a
+  version's baseline.
+- Synchronized multi-camera timelines and telemetry joined to evaluation
+  records.
+- Model-assisted grouping of failure causes. These suggestions would be
+  evaluated against human agreement before they are trusted.
 
 ---
 
@@ -429,6 +532,13 @@ shipped from this repo as separate packages:
   `--voice`, or narrate streamed policy notes and terminal summaries with
   `run --speak`. Spoken input is feedback-only, so trial end and verdicts stay
   on the keyboard.
+- **[aegon-robots-gate](plugins/aegon-robots-gate/)**: answer "did it get
+  worse" after a policy changes. `aegon-robots-gate check` pairs two saved logs
+  scene by scene and compares the interval against a margin fixed in
+  `gate.toml`, returning `NOT_WORSE`, `REGRESSED`, `NOT_COMPARABLE` or
+  `INCONCLUSIVE` with exit codes `0`/`1`/`2`/`3` for CI. It also sizes the
+  experiment from an A/A pilot, so a team knows what a verdict costs before
+  booking rig time. See [Regression gate](docs/guide/regression-gate.md).
 
 ```bash
 # Isaac Lab world + a π0 checkpoint served by XPolicyLab, evaluated end to end:

@@ -25,13 +25,15 @@ to the module that defines it.
    Rerun visualization.
 10. [Editing and analyzing records](guide/editing-and-analysis.md): annotate
     trials after a run, re-score, and write analyzers.
-11. [Plugins & the registry](guide/plugins.md): register components and
+11. [Regression gate](guide/regression-gate.md): compare two runs, gate a policy
+    change on an explicit margin, and wire it into CI.
+12. [Plugins & the registry](guide/plugins.md): register components and
     resolve them by name.
-12. [Voice operator input](guide/voice-mode.md): speak operator feedback during
+13. [Voice operator input](guide/voice-mode.md): speak operator feedback during
     attended runs.
-13. [Authoring an embodiment adapter](guide/adapters.md): declare spaces and
+14. [Authoring an embodiment adapter](guide/adapters.md): declare spaces and
     pass conformance.
-14. [Command-line interface](guide/cli.md): every `aegon-robots` command.
+15. [Command-line interface](guide/cli.md): every `aegon-robots` command.
 
 ## Upgrading
 
