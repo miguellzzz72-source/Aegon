@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.18", "hatch-fancy-pypi-readme>=24.1"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aegon-robots-gate"
+version = "0.1.0"
+description = "Regression gate for Aegon Robots: explicit margins, four verdicts, CI-ready reports."
+dynamic = ["readme"]
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Aegon Robots contributors" }]
+keywords = ["robotics", "evaluation", "regression", "gate", "aegon_robots", "ci"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+# The statistics live in the core's evidence module, so this plugin adds no
+# dependency beyond the framework it gates.
+dependencies = ["aegon-robots>=1.0", "numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "mypy>=1.11", "ruff>=0.6"]
+
+[project.scripts]
+aegon-robots-gate = "aegon_robots_gate.cli:main"
+
+[project.entry-points."aegon_robots.analyzers"]
+failures = "aegon_robots_gate.analyzer:failures_analyzer"
+
+[project.urls]
+Homepage = "https://github.com/miguellzzz72-source/Aegon/tree/main/plugins/aegon-robots-gate"
+Repository = "https://github.com/miguellzzz72-source/Aegon"
+
+[tool.uv.sources]
+aegon-robots = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aegon_robots_gate"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/aegon_robots_gate", "tests", "README.md"]
+
+[tool.ruff]
+extend = "../../pyproject.toml"
+
+[tool.ruff.lint.isort]
+known-first-party = ["aegon_robots", "aegon_robots_gate"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D1"]
+
+[tool.mypy]
+strict = true
+
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"

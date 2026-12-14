@@ -11,6 +11,7 @@ members = [
     "aegon-robots",
     "aegon-robots-agent",
     "aegon-robots-capx",
+    "aegon-robots-gate",
     "aegon-robots-isaacsim",
     "aegon-robots-ros",
     "aegon-robots-voice",
@@ -684,6 +685,34 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.27" },
     { name = "aegon-robots", editable = "." },
     { name = "aegon-robots-agent", editable = "plugins/aegon-robots-agent" },
+    { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.11" },
+    { name = "numpy", specifier = ">=1.24" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
+    { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=5.0" },
+    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.6" },
+]
+provides-extras = ["dev"]
+
+[[package]]
+name = "aegon-robots-gate"
+version = "0.1.0"
+source = { editable = "plugins/aegon-robots-gate" }
+dependencies = [
+    { name = "aegon-robots" },
+    { name = "numpy" },
+]
+
+[package.optional-dependencies]
+dev = [
+    { name = "mypy" },
+    { name = "pytest" },
+    { name = "pytest-cov" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aegon-robots", editable = "." },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.11" },
     { name = "numpy", specifier = ">=1.24" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
