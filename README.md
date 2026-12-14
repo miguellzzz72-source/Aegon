@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/aegon-wordmark.png" alt="Aegon Robots" width="300" />
+  <img src="docs/assets/aegon-mark.png" alt="Aegon" width="120" />
   <h1>Aegon Robots</h1>
   <p><strong>The evaluation infrastructure for Physical AI.</strong></p>
   <p>
