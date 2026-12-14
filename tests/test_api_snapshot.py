@@ -32,6 +32,14 @@ EXPECTED = {
     # benchmarks
     "Benchmark",
     "eval_benchmark",
+    # paired comparison of two runs (plans 0090)
+    "Comparison",
+    "PairedDiffs",
+    "compare_logs",
+    "paired_diffs",
+    "scores_by_scene",
+    "scenes_needed",
+    "scenes_to_reach",
     # policy adapters and tool libraries
     "PolicyAdapter",
     "ToolAdapter",

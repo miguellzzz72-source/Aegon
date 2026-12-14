@@ -33,6 +33,15 @@ from aegon_robots.embodiment import (
     Readiness,
 )
 from aegon_robots.eval import eval, eval_set
+from aegon_robots.evidence import (
+    Comparison,
+    PairedDiffs,
+    compare_logs,
+    paired_diffs,
+    scenes_needed,
+    scenes_to_reach,
+    scores_by_scene,
+)
 from aegon_robots.grader import Grader, operator_grader, vlm_grader
 from aegon_robots.log import (
     EvalLog,
@@ -111,6 +120,7 @@ __all__ = [
     "Box",
     "CameraSpec",
     "ChunkRecord",
+    "Comparison",
     "ConsolePoll",
     "Embodiment",
     "EmbodimentBase",
@@ -129,6 +139,7 @@ __all__ = [
     "OperatorConsole",
     "OperatorInput",
     "OperatorSession",
+    "PairedDiffs",
     "Policy",
     "PolicyAdapter",
     "PolicyBase",
@@ -153,6 +164,7 @@ __all__ = [
     "ToolLibrary",
     "ToolResult",
     "__version__",
+    "compare_logs",
     "defaults",
     "embodiment",
     "episode_length",
@@ -166,6 +178,7 @@ __all__ = [
     "operator_grader",
     "operator_input",
     "operator_scorer",
+    "paired_diffs",
     "policy",
     "reached_goal_state",
     "read_annotations",
@@ -173,7 +186,10 @@ __all__ = [
     "registered",
     "rescore",
     "resolve",
+    "scenes_needed",
+    "scenes_to_reach",
     "scorer",
+    "scores_by_scene",
     "sink",
     "success_at_end",
     "task",

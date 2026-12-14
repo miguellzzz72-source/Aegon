@@ -180,6 +180,10 @@ _SUBCOMMANDS = (
 _ENV_BY_KIND = {"policy": _ENV_POLICY, "embodiment": _ENV_EMBODIMENT}
 
 DEFAULT_RERUN_CONNECT_URL = "rerun+http://127.0.0.1:9876/proxy"
+# Mirrored here, not imported, so parsing a command line never imports the
+# statistics module (numpy) before the subcommand asks for it.
+DEFAULT_COMPARE_ALPHA = 0.05
+DEFAULT_COMPARE_RESAMPLES = 10_000
 _SERVE_RERENDER_SECONDS = 60
 _SERVE_LIVE_RERENDER_SECONDS = 2
 # Two-level directory stamp (plan 0060): a suppressed-tier page (serve pass or
@@ -377,8 +381,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument(
         "--speak",
         action="store_true",
-        help="speak live policy notes through the local audio output "
-        "(requires aegon-robots-voice)",
+        help="speak live policy notes through the local audio output (requires aegon-robots-voice)",
     )
     p_run.add_argument(
         "-S",
@@ -525,6 +528,42 @@ def build_parser() -> argparse.ArgumentParser:
             "the input log is never rewritten)"
         ),
     )
+
+    p_compare = sub.add_parser(
+        "compare",
+        help="compare two saved logs scene by scene (paired interval and sign test)",
+    )
+    p_compare.add_argument("baseline", help="path to the baseline EvalLog JSON file")
+    p_compare.add_argument("candidate", help="path to the candidate EvalLog JSON file")
+    p_compare.add_argument(
+        "--rubric",
+        default=None,
+        help="compare only this rubric (default: every rubric either log scored)",
+    )
+    p_compare.add_argument(
+        "--lower-is-better",
+        action="store_true",
+        help="orient the difference so that a smaller score is better",
+    )
+    p_compare.add_argument(
+        "--alpha",
+        type=float,
+        default=DEFAULT_COMPARE_ALPHA,
+        help=f"two-sided error rate of the interval and test (default: {DEFAULT_COMPARE_ALPHA})",
+    )
+    p_compare.add_argument(
+        "--resamples",
+        type=int,
+        default=DEFAULT_COMPARE_RESAMPLES,
+        help=f"bootstrap resamples (default: {DEFAULT_COMPARE_RESAMPLES})",
+    )
+    p_compare.add_argument(
+        "--seed",
+        type=int,
+        default=0,
+        help="bootstrap seed, so the same pair of logs gives the same interval",
+    )
+    p_compare.add_argument("--json", action="store_true", help="print the comparisons as JSON")
 
     p_analyze = sub.add_parser("analyze", help="run a registered analyzer over saved logs")
     p_analyze.add_argument("analyzer", help="analyzer name (see `aegon-robots list analyzers`)")
@@ -3265,6 +3304,64 @@ def _fmt_metric(value: float | None) -> str:
     return "n/a" if value is None else f"{value:.3f}"
 
 
+def _cmd_compare(args: argparse.Namespace) -> int:
+    """Compare two saved logs scene by scene and print each rubric's interval and test."""
+    from aegon_robots.errors import ConfigError
+    from aegon_robots.evidence import Comparison, compare_logs, rubric_names, scenes_to_reach
+    from aegon_robots.log import read_eval_log
+
+    baseline = read_eval_log(args.baseline)
+    candidate = read_eval_log(args.candidate)
+    if args.rubric is not None:
+        names = [args.rubric]
+    else:
+        names = list(rubric_names(baseline))
+        names.extend(name for name in rubric_names(candidate) if name not in names)
+    comparisons: list[Comparison] = []
+    for name in names:
+        try:
+            comparisons.append(
+                compare_logs(
+                    baseline,
+                    candidate,
+                    rubric=name,
+                    higher_is_better=not args.lower_is_better,
+                    alpha=args.alpha,
+                    n_resamples=args.resamples,
+                    seed=args.seed,
+                )
+            )
+        except ConfigError as exc:
+            # Without --rubric a rubric only one log scored is skipped: the pair
+            # is still worth comparing on the rubrics they share.
+            if args.rubric is not None:
+                raise SystemExit(str(exc)) from exc
+    if not comparisons:
+        raise SystemExit("the two logs share no scored rubric; nothing to compare")
+    if args.json:
+        print(json.dumps([comparison.to_dict() for comparison in comparisons], indent=2))
+        return 0
+    floor = scenes_to_reach(args.alpha)
+    for comparison in comparisons:
+        paired = comparison.paired
+        print(
+            f"{comparison.rubric}: delta {comparison.delta:+.3f}  "
+            f"CI [{comparison.ci_lo:+.3f}, {comparison.ci_hi:+.3f}]  "
+            f"p {comparison.p_value:.3f}  scenes {paired.paired}/{paired.total}"
+        )
+        if paired.dropped:
+            print(f"  dropped: {', '.join(paired.dropped)}")
+        if paired.unscored:
+            print(f"  unscored in one run: {', '.join(paired.unscored)}")
+        if comparison.below_floor:
+            print(
+                f"  warning: {paired.paired} paired scenes is below the {floor} an exact "
+                "paired test needs to reach this alpha; the interval is narrower than "
+                "the evidence justifies"
+            )
+    return 0
+
+
 def _cmd_analyze(args: argparse.Namespace) -> int:
     """Run one registered analyzer over saved logs and print or save what it found."""
     from aegon_robots.analyzer import Analysis, AnnotatedLog
@@ -3337,6 +3434,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _cmd_edit(args)
     if args.command == "score":
         return _cmd_score(args)
+    if args.command == "compare":
+        return _cmd_compare(args)
     if args.command == "analyze":
         return _cmd_analyze(args)
     parser.print_help()
