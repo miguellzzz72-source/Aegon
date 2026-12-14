@@ -130,6 +130,10 @@ On the roadmap:
 - Model-assisted grouping of failure causes. These suggestions would be
   evaluated against human agreement before they are trusted.
 
+## Aegon
+
+<img src="docs/assets/aegon-clouds.jpg" alt="The Aegon mark above a field of clouds" width="100%" />
+
 ---
 
 ## Install
