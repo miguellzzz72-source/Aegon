@@ -9,13 +9,13 @@ import httpx
 import numpy as np
 import pytest
 
-from conftest import CapxStub
 from aegon_robots.spaces import ActionSemantics, Box
 from aegon_robots.types import Observation
 from aegon_robots_capx._codec import npy_b64_decode
 from aegon_robots_capx._motion import MotionQueue
 from aegon_robots_capx._sandbox import CodeSandbox
 from aegon_robots_capx._servers import CapxServerClients
+from conftest import CapxStub
 
 
 def _sandbox(capx_stub: CapxStub) -> tuple[CodeSandbox, MotionQueue, CapxServerClients]:

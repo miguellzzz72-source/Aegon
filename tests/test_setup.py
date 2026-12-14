@@ -2245,9 +2245,7 @@ def test_run_setup_warns_only_for_unregistered_policy_and_embodiment(
     )
 
     assert result == 0
-    warning = (
-        "is not registered here — install its plugin, e.g. `uv pip install aegon-robots-yam`"
-    )
+    warning = "is not registered here — install its plugin, e.g. `uv pip install aegon-robots-yam`"
     assert f"'missing-policy' {warning}" in out.getvalue()
     assert f"'missing-body' {warning}" in out.getvalue()
     assert "missing-scorer' is not registered" not in out.getvalue()

@@ -145,9 +145,7 @@ def test_older_logs_key_trials_by_position_and_lift_notes_and_grading_errors() -
     log = EvalLog(
         version=1,
         status="success",
-        eval=EvalSpec(
-            task="t", policy="p", embodiment="e", created="c", aegon_robots_version="0"
-        ),
+        eval=EvalSpec(task="t", policy="p", embodiment="e", created="c", aegon_robots_version="0"),
         results=EvalResults(total_scenes=1, total_trials=3),
         stats=EvalStats(started_at="a", completed_at="b", duration_s=1.0, total_steps=3),
         samples=(sample,),

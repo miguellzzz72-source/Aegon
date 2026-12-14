@@ -31,8 +31,8 @@ from aegon_robots.action_manager import (
 )
 from aegon_robots.embodiment import Embodiment
 from aegon_robots.errors import (
-    EmbodimentFault,
     AegonRobotsError,
+    EmbodimentFault,
     PolicyError,
     SafetyAbort,
     _CancelledTrial,

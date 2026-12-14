@@ -9,7 +9,6 @@ import httpx
 import numpy as np
 import pytest
 
-from conftest import CapxStub
 from aegon_robots_capx._codec import npy_b64_decode
 from aegon_robots_capx._servers import (
     CapxServerClients,
@@ -17,6 +16,7 @@ from aegon_robots_capx._servers import (
     PyrokiClient,
     Sam3Client,
 )
+from conftest import CapxStub
 
 
 class _FakeTime:

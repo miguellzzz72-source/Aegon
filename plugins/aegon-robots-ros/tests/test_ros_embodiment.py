@@ -1641,9 +1641,7 @@ def test_rosbridge_subscribes_every_modality_with_declared_throttles_and_types(
     assert subscriptions["aegon-robots-eef-pose"]["throttle_rate"] == 25
     assert subscriptions["aegon-robots-camera-wrist"]["throttle_rate"] == 50
     assert subscriptions["aegon-robots-eef-pose"]["type"] == ("geometry_msgs/msg/PoseStamped")
-    assert subscriptions["aegon-robots-camera-wrist"]["type"] == (
-        "sensor_msgs/msg/CompressedImage"
-    )
+    assert subscriptions["aegon-robots-camera-wrist"]["type"] == ("sensor_msgs/msg/CompressedImage")
     assert all(operation["queue_length"] == 1 for operation in subscriptions.values())
     assert stub_server.ops_of("call_service")[0]["service"] == "/home"
     assert stub_server.ops_of("advertise")[0]["type"] == ("trajectory_msgs/msg/JointTrajectory")

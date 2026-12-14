@@ -11,7 +11,6 @@ import httpx
 import numpy as np
 import pytest
 
-from conftest import CapxStub
 from aegon_robots import eval as ir_eval
 from aegon_robots.embodiment import EmbodimentInfo
 from aegon_robots.errors import ConfigError
@@ -35,6 +34,7 @@ from aegon_robots_capx.policy import (
     _REPORT_TRUNCATION_MARKER,
     _SYSTEM_TEMPLATE,
 )
+from conftest import CapxStub
 
 _PRIOR_LEARNINGS_FRAME = (
     "\n\nNotes from a previous attempt at tasks like this one. They may "
