@@ -1,0 +1,16 @@
+# The gate's contract for the CI benchmark.
+#
+# Change a margin in its own reviewed pull request, never in the same one as the
+# policy change it would judge: a margin chosen after seeing the result is not a
+# margin. `ci/baseline.json` follows the same rule.
+[gate]
+# The benchmark below runs 30 scenes; a gate needs at least this many for the
+# interval to mean anything (see `aegon-robots-gate plan`).
+min_scenes = 30
+min_coverage = 0.95
+alpha = 0.05
+on_inconclusive = "fail"
+seed = 0
+
+[rubrics.success_at_end]
+margin = 0.10

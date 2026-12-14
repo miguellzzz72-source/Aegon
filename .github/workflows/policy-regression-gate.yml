@@ -1,0 +1,85 @@
+name: policy-regression-gate
+
+# Answers one question on every pull request: did the policy get worse, and by
+# more than the margin in ci/gate.toml? Simulation only, and read-only: the job
+# never writes to the repository, and the baseline changes only through its own
+# reviewed pull request.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install -e . ./plugins/aegon-robots-gate
+
+      - name: Evaluate candidate (simulation only)
+        run: ./ci/run_eval.sh out/candidate
+
+      - name: Gate
+        run: >
+          aegon-robots-gate check ci/baseline.json out/candidate
+          --config ci/gate.toml
+          --report "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-logs
+          path: out/
+
+  # The job above evaluates the same policy on every pull request, so on its own
+  # it can only prove the plumbing: it can never regress. This one feeds the gate
+  # a policy that fails every scene and requires the gate to say REGRESSED. If
+  # the rule ever stops catching a real drop, this fails on the pull request that
+  # broke it instead of on the day a team trusts a green gate.
+  self-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install -e . ./plugins/aegon-robots-gate
+
+      - name: Evaluate a deliberately worse policy
+        env:
+          GATE_POLICY: random
+        run: ./ci/run_eval.sh out/worse
+
+      - name: The gate must call it REGRESSED
+        run: |
+          set -euo pipefail
+          # The gate exits 1 on REGRESSED, which is the expected result here, so
+          # the exit code is not what this step asserts: the verdict is.
+          aegon-robots-gate check ci/baseline.json out/worse \
+            --config ci/gate.toml --json > out/worse.json || true
+          python - <<'PY'
+          import json
+          import sys
+
+          report = json.load(open("out/worse.json", encoding="utf-8"))
+          verdict = report["verdict"]
+          if verdict != "REGRESSED":
+              sys.exit(f"the gate returned {verdict} for a policy that fails every scene")
+          dropped = report["rubrics"]["success_at_end"]["dropped"]
+          print(f"the gate caught the regression: {len(dropped)} scene(s) dropped")
+          PY

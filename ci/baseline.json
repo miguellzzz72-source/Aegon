@@ -1,0 +1,5142 @@
+{
+  "error": null,
+  "eval": {
+    "aegon_robots_version": "1.0.1.dev10+ged2bbb9dc",
+    "benchmark": null,
+    "created": "2026-12-14T02:31:19.232325+00:00",
+    "embodiment": "cubepick",
+    "embodiment_info": {
+      "capabilities": [
+        "auto_reset",
+        "privileged_success",
+        "renderable",
+        "resettable",
+        "seedable"
+      ],
+      "control_hz": 10.0,
+      "evaluation_interface": [],
+      "is_simulated": true,
+      "morphology": null
+    },
+    "environment_id": null,
+    "environment_revision": null,
+    "git_commit": "ed2bbb9dc1eaee97904f48b574d0e2a2e22bcdb3-dirty",
+    "grader": null,
+    "grader_config": {},
+    "max_seconds": null,
+    "max_steps": 80,
+    "policy": "scripted",
+    "policy_checkpoint": null,
+    "policy_config": {
+      "action_horizon": 4,
+      "replan_interval": null,
+      "temperature": null
+    },
+    "reducer": "mean",
+    "rubrics": [
+      {
+        "kind": "capability",
+        "metadata": {},
+        "name": "success_at_end",
+        "scorer": "success_at_end",
+        "text": ""
+      }
+    ],
+    "seed": 0,
+    "task": "cubepick-reach"
+  },
+  "results": {
+    "abstentions": {},
+    "errored_trials": 0,
+    "metrics": {
+      "success_at_end": 1.0
+    },
+    "total_scenes": 30,
+    "total_trials": 30
+  },
+  "samples": [
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 3750648859
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 9
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-0-e0"
+      ],
+      "record_ids": [
+        "ae8eca3e91d8407a8e95068d8e559035"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-0",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-0-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 3729536556
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-1-e0"
+      ],
+      "record_ids": [
+        "8ca5750583ce4f808d1274d8adf4e659"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-1",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-1-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 3691677813
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-2-e0"
+      ],
+      "record_ids": [
+        "aa7e7bbed0db4b3f9b60fc5e54c58d61"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-2",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-2-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 3720929858
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 9
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-3-e0"
+      ],
+      "record_ids": [
+        "cc08a1a454604ea28d79a8bfad36ded5"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-3",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-3-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 3632788679
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-4-e0"
+      ],
+      "record_ids": [
+        "2bb31ab67fd246bfa26f32e494e27eb2"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-4",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-4-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 3645218544
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-5-e0"
+      ],
+      "record_ids": [
+        "3092b3de89204497bf39c11e30b6d42f"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-5",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-5-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 3674415273
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-6-e0"
+      ],
+      "record_ids": [
+        "324a5b09c25e4386856a2159a7e2abab"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-6",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-6-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 3670100638
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-7-e0"
+      ],
+      "record_ids": [
+        "d359cf4b74bc4b7d9de22d4df24b79ab"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-7",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-7-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 3516730787
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-8-e0"
+      ],
+      "record_ids": [
+        "21c101ecbfeb430292384146e93bcd36"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-8",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-8-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 3495913364
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-9-e0"
+      ],
+      "record_ids": [
+        "fb1557c5358e41988c7ed637149e6b51"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-9",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-9-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 832934568
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-10-e0"
+      ],
+      "record_ids": [
+        "db09db85f8dd4ab9bb48fb9ceacbbf16"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-10",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-10-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 812120223
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-11-e0"
+      ],
+      "record_ids": [
+        "e8ba32dab69f4ee89647922b4302fd9b"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-11",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-11-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 841041606
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-12-e0"
+      ],
+      "record_ids": [
+        "e868b50ef19240ef9d92f92a37ad805f"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-12",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-12-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 870526193
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-13-e0"
+      ],
+      "record_ids": [
+        "0f8577c3e8924f059c9d04879c4afe4e"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-13",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-13-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 917256820
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 9
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-14-e0"
+      ],
+      "record_ids": [
+        "9555f296a93546498bd7b19abfa0d529"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-14",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-14-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 929976387
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-15-e0"
+      ],
+      "record_ids": [
+        "10a8b70b50c54d65b9b871c52d6c9308"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-15",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-15-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 891874842
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-16-e0"
+      ],
+      "record_ids": [
+        "9295e53c38d94b079588fea0da7d2eb5"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-16",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-16-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 887784493
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 9
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-17-e0"
+      ],
+      "record_ids": [
+        "802a1d5f8145429e8a8c5dbdca9073be"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-17",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-17-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 1068942096
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 9
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-18-e0"
+      ],
+      "record_ids": [
+        "0cf6e7060f6e4557a5d5cbf57298c859"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-18",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-18-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 1047832871
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-19-e0"
+      ],
+      "record_ids": [
+        "f7bf7c62f4314525ba48a398e1e9e640"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-19",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-19-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 588266822
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-20-e0"
+      ],
+      "record_ids": [
+        "ef9667df1f4648479e5a8fe0f2913509"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-20",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-20-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 584210289
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 9
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-21-e0"
+      ],
+      "record_ids": [
+        "dffc7a6c60b146b383edf90d6b01737c"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-21",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-21-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 546629928
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-22-e0"
+      ],
+      "record_ids": [
+        "98e54ae41ee34f578e9ff7d43ed209cb"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-22",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-22-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 559317791
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 9
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 10
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-23-e0"
+      ],
+      "record_ids": [
+        "a7285bb0b1d545a3901776fdbf175507"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-23",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-23-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 605656474
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 9
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-24-e0"
+      ],
+      "record_ids": [
+        "851c8c01dbff4b86a2b5812ab9938cb4"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-24",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-24-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 635174829
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-25-e0"
+      ],
+      "record_ids": [
+        "455ea4a6c3aa4506b61b7f6c6aebbf2f"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-25",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-25-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 664617460
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-26-e0"
+      ],
+      "record_ids": [
+        "997870ea48a84ee3b9e02e462fff5092"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-26",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-26-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 643771331
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-27-e0"
+      ],
+      "record_ids": [
+        "dd937f42d1714acfa5a6a33798f2ae5c"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-27",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-27-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 755199230
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-28-e0"
+      ],
+      "record_ids": [
+        "e3bec017dabf4faca68f4fb8cd2a286c"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-28",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-28-e0.jsonl"
+        }
+      ]
+    },
+    {
+      "epochs": [
+        {
+          "success_at_end": 1.0
+        }
+      ],
+      "error": null,
+      "events": [
+        [
+          {
+            "data": {
+              "seed": 750847689
+            },
+            "kind": "reset",
+            "t": -1
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 0
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 1
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 2
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 3
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 4
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 5
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 6
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 7
+          },
+          {
+            "data": {
+              "chunk_len": 4,
+              "latency_s": null
+            },
+            "kind": "inference",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 8
+          },
+          {
+            "data": {
+              "reason": null,
+              "terminated": false,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 9
+          },
+          {
+            "data": {
+              "reason": "success",
+              "terminated": true,
+              "truncated": false
+            },
+            "kind": "step",
+            "t": 10
+          }
+        ]
+      ],
+      "instruction": "reach the cube",
+      "judgement_sources": [
+        null
+      ],
+      "operator_judgements": [
+        null
+      ],
+      "operator_messages": [
+        []
+      ],
+      "operator_notes": [
+        null
+      ],
+      "policy_transcripts": [
+        null
+      ],
+      "record_dirs": [
+        "records/20261214_023119_7de21e70/scene-29-e0"
+      ],
+      "record_ids": [
+        "d7d4f8780eba4aa48bb63bbdd9229a1e"
+      ],
+      "reduced": {
+        "success_at_end": 1.0
+      },
+      "rubrics": [
+        {
+          "kind": "capability",
+          "metadata": {},
+          "name": "success_at_end",
+          "scorer": "success_at_end",
+          "text": ""
+        }
+      ],
+      "scene_id": "scene-29",
+      "scene_metadata": {},
+      "status": "success",
+      "termination_details": [
+        null
+      ],
+      "termination_reasons": [
+        "success"
+      ],
+      "trial_metadata": [
+        {
+          "actions": "actions/20261214_023119_7de21e70/scene-29-e0.jsonl"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "completed_at": "2026-12-14T02:31:23.878514+00:00",
+    "duration_s": 4.513234299999567,
+    "frames_dir": null,
+    "mean_inference_latency_s": null,
+    "records_dir": ".demo\\ci\\records\\20261214_023119_7de21e70",
+    "started_at": "2026-12-14T02:31:19.365304+00:00",
+    "total_steps": 270
+  },
+  "status": "success",
+  "version": 3
+}
