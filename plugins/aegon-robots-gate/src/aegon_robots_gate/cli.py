@@ -40,6 +40,7 @@ from aegon_robots_gate.regressions import (
     render_table as render_cases,
 )
 from aegon_robots_gate.report import build_report, write_markdown
+from aegon_robots_gate.sequential_cli import add_sequential_parser, run_sequential
 
 
 def _resolve_config(path: str | None) -> Path:
@@ -326,6 +327,8 @@ def build_parser() -> argparse.ArgumentParser:
     plan.add_argument("--rubric", default=None, help="rubric to plan for (default: the first)")
     plan.add_argument("--seed", type=int, default=0, help="bootstrap seed")
     plan.add_argument("--json", action="store_true", help="print the plan as JSON")
+
+    add_sequential_parser(sub)
     return parser
 
 
@@ -348,6 +351,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _cmd_cases(args)
         if args.command == "regressions":
             return _cmd_regressions(args)
+        if args.command == "sequential":
+            return run_sequential(args)
         return _cmd_plan(args)
     except ConfigError as exc:
         print(f"error: {exc}", file=sys.stderr)

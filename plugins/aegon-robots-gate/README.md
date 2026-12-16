@@ -103,6 +103,30 @@ aegon-robots-gate history logs/ --benchmark reach-suite
 Rebuilt from the logs on every call, so CI needs no write access to the
 repository. Points are compared only within one benchmark version.
 
+## Sequential non-inferiority
+
+Fixed-sample gates have to wait for the end. When scenes are expensive and you
+want to stop as soon as the evidence settles, the plugin also runs the
+sequential test by betting from the [Aegon Robots sequential guide](https://github.com/miguellzzz72-source/Aegon/blob/main/docs/guide/sequential-test.md):
+
+```bash
+aegon-robots-gate sequential init --config sequential.toml --scenes scenes.json --state state.json
+aegon-robots-gate sequential record state.json SCENE results.json
+aegon-robots-gate sequential report state.json --out sequential-report.md
+aegon-robots-gate sequential simulate
+```
+
+`init` shuffles the scenes with the saved seed, alternates which version runs
+first, and writes a JSON state file. `record` checks one scene's scores,
+updates every wallet and saves the state atomically. Each non-safety metric
+has two wallets; release needs all of them `NOT_WORSE`, any `REGRESSED` blocks,
+and `alpha_down = alpha / k` across `k` wallet metrics. A safety metric blocks
+on any new failure and needs `ceil(3 / r)` clean scenes to pass. The report
+keeps the early-stop, remaining-estimate and scope caveats. The parameters
+file is validated and fixed before the first scene. Real-hardware A/A remains
+a manual check before release decisions; the synthetic simulation is not a
+substitute.
+
 ## Licence
 
 MIT, like the framework it gates.

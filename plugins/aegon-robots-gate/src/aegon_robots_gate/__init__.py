@@ -45,6 +45,33 @@ from aegon_robots_gate.regressions import (
     load_regressions,
     save_regressions,
 )
+from aegon_robots_gate.sequential import (
+    SceneRecord,
+    SequentialExperiment,
+    load_scene_ids,
+    load_scene_results,
+    load_state,
+    save_state,
+)
+from aegon_robots_gate.sequential_config import (
+    SequentialConfig,
+    SequentialRule,
+    load_sequential_config,
+    parse_sequential_config,
+)
+from aegon_robots_gate.sequential_report import (
+    render_sequential_report,
+    sequential_report,
+    write_sequential_report,
+)
+from aegon_robots_gate.simulation import (
+    HardCaseRow,
+    SimulationParameters,
+    SimulationReport,
+    SimulationRow,
+    render_simulation,
+    simulate_sequential,
+)
 
 __all__ = [
     "EXIT_CODES",
@@ -58,9 +85,17 @@ __all__ = [
     "Finding",
     "GateConfig",
     "GroupDelta",
+    "HardCaseRow",
     "Regressions",
     "RubricRule",
     "RunLog",
+    "SceneRecord",
+    "SequentialConfig",
+    "SequentialExperiment",
+    "SequentialRule",
+    "SimulationParameters",
+    "SimulationReport",
+    "SimulationRow",
     "Verdict",
     "collect",
     "compare_groups",
@@ -72,8 +107,19 @@ __all__ = [
     "group",
     "load_config",
     "load_regressions",
+    "load_scene_ids",
+    "load_scene_results",
+    "load_sequential_config",
+    "load_state",
     "overall_status",
     "parse_config",
+    "parse_sequential_config",
+    "render_sequential_report",
+    "render_simulation",
     "resolve_log",
     "save_regressions",
+    "save_state",
+    "sequential_report",
+    "simulate_sequential",
+    "write_sequential_report",
 ]
