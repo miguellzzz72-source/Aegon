@@ -167,6 +167,11 @@ returns less than the floor.
 5. Run an A/A test (the same policy twice) on each rig before trusting it.
 6. Do not stop early. The gate's interval is not valid when checked repeatedly.
 
+When scenes are expensive enough that you want to look after every scene,
+use the [sequential non-inferiority test](sequential-test.md) instead. Its
+wallets stay valid under repeated looks, but it needs its own fixed parameters,
+persisted state and real-hardware A/A check.
+
 A session checklist records what software cannot see. Save it beside the log and
 pass it to the gate with `--rig`:
 

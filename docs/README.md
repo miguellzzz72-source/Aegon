@@ -27,13 +27,15 @@ to the module that defines it.
     trials after a run, re-score, and write analyzers.
 11. [Regression gate](guide/regression-gate.md): compare two runs, gate a policy
     change on an explicit margin, and wire it into CI.
-12. [Plugins & the registry](guide/plugins.md): register components and
+12. [Sequential non-inferiority test](guide/sequential-test.md): decide scene by
+    scene with anytime-valid wallets, persisted state and a safety rule.
+13. [Plugins & the registry](guide/plugins.md): register components and
     resolve them by name.
-13. [Voice operator input](guide/voice-mode.md): speak operator feedback during
+14. [Voice operator input](guide/voice-mode.md): speak operator feedback during
     attended runs.
-14. [Authoring an embodiment adapter](guide/adapters.md): declare spaces and
+15. [Authoring an embodiment adapter](guide/adapters.md): declare spaces and
     pass conformance.
-15. [Command-line interface](guide/cli.md): every `aegon-robots` command.
+16. [Command-line interface](guide/cli.md): every `aegon-robots` command.
 
 ## Upgrading
 
