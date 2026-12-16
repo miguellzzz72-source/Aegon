@@ -10,6 +10,73 @@ and are compiled into a new version section at release.
 
 <!-- towncrier release notes start -->
 
+## [1.1.0] - 2026-12-16
+
+### Added
+
+- **Core:** `aegon-robots doctor` now checks every configured
+  component name against the registry and the declared runtime modules
+  of each resolved factory before constructing the embodiment.
+  Unresolved names are reported together with the registered names, the
+  existing embodiment, device-slot, and conformance diagnostics still
+  run, and the command exits nonzero when any check fails. An unresolved
+  configured policy no longer passes `doctor` to fail on the first run
+  ([plan 0089](plans/0089-doctor-resolution-preflight.md)). ([#50](https://github.com/miguellzzz72-source/Aegon/issues/50))
+- **Core:** `SequentialTest` implements the anytime-valid non-inferiority test
+  with two betting wallets, `scene_difference` reduces one scene's paired
+  attempts to an oriented difference, and `shuffled_order` draws a seeded scene
+  order without duplicate ids. The test validates its parameters, returns the
+  four guide states, estimates remaining scenes with the unguaranteed heuristic,
+  and round-trips its full state through JSON.
+
+  **New plugin commands:** `aegon-robots-gate sequential` validates a fixed
+  parameters file, initializes a seeded scene order with alternating first
+  versions, records one scene at a time into atomic JSON state, and reports the
+  state, wallets as capital multiples, drops and caveats as Markdown or JSON.
+  Multi-metric tests split `alpha_down = alpha / k` across wallet metrics,
+  safety metrics block on any new failure and require `ceil(3 / r)` clean scenes,
+  and `sequential simulate` repeats the guide's synthetic validation including
+  the hard case. Real-hardware A/A remains a documented manual step before
+  release decisions.
+- **Core:** `aegon-robots compare BASELINE CANDIDATE` pairs two saved logs
+  scene by scene and reports, per rubric, the mean difference, its bootstrap
+  interval and the exact sign test's p-value, as text or with `--json`. It
+  returns no verdict. A scene whose reduction is missing or `None` stays
+  unscored rather than being reconstructed from its raw trials, and
+  `scenes_needed` never plans below the floor an exact paired test can reach
+  ([plan 0090](plans/0090-regression-gate.md)).
+
+  **New plugin:** `aegon-robots-gate` turns a comparison into one of four
+  verdicts (`NOT_WORSE`, `REGRESSED`, `NOT_COMPARABLE`, `INCONCLUSIVE`) by
+  comparing the interval against a margin fixed in `gate.toml`, with exit codes
+  `0`/`1`/`2`/`3`. It checks the two runs are comparable first, reports each
+  dropped scene with its record ids and folders, rebuilds a benchmark's metric
+  history from the logs, and sizes an experiment from an A/A pilot. A
+  `policy-regression-gate` workflow runs it on every pull request in simulation,
+  and its `self-test` job requires the gate to reject a policy that fails every
+  scene ([plan 0090](plans/0090-regression-gate.md)).
+
+  **New plugin, failure analysis:** `aegon-robots-gate groups` buckets every
+  failed trial by rubric, termination reason and the guards that rewrote its
+  action, then shows which kinds of failure grew between two runs. The same
+  grouping is registered as the `failures` analyzer, so
+  `aegon-robots analyze failures A.json B.json` composes with the other analyzers.
+  `aegon-robots-gate cases` drafts a versioned regression suite from a run's
+  failing scenes, `regressions` checks it against a candidate, and
+  `check --regressions` reports it separately from the benchmark
+  ([plan 0090](plans/0090-regression-gate.md)).
+- **Docs:** the README's supported-embodiments table lists the Seeed reBot Arm B601-RS (`b601`), from [aegon-robots-b601](https://github.com/kyeshmz/aegon-robots-b601).
+
+### Fixed
+
+- **Core:** approval details are no longer limited to the built-in `clamped` / `delta_clamped` flags. When a guard modifies an action, the rollout now also reports the meta keys it *newly* sets to a truthy value relative to the action it reviewed (string values render as `key=value`), so third-party guards (for example a collision guard holding an arm) can explain their intervention to the policy via `observation.extra["approvals"]` instead of surfacing `detail: None`. ([#566](https://github.com/miguellzzz72-source/Aegon/issues/566))
+- `eval()` no longer silently drops the compatibility report: soft mismatches such as an action-frame difference between policy and embodiment are now surfaced as Python `UserWarning`s before the rollout starts (the raw action vector is still executed, per the warning-severity contract). ([#593](https://github.com/miguellzzz72-source/Aegon/issues/593))
+- **Core:** `-P`/`-E`/`-G` values and config.ini args with a leading zero, such as
+  the RealSense serial `035622060973`, stay strings instead of being parsed as
+  integers that silently drop the zeros. Numeric settings such as `max_steps` and
+  `rerun_port` still parse `0300` as `300`.
+
+
 ## [1.0.0] - 2026-11-04
 
 ### Added
