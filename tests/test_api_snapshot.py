@@ -40,6 +40,10 @@ EXPECTED = {
     "scores_by_scene",
     "scenes_needed",
     "scenes_to_reach",
+    # sequential non-inferiority by betting
+    "SequentialTest",
+    "scene_difference",
+    "shuffled_order",
     # policy adapters and tool libraries
     "PolicyAdapter",
     "ToolAdapter",

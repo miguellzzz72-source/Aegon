@@ -77,6 +77,7 @@ from aegon_robots.scorer import (
     reached_goal_state,
     success_at_end,
 )
+from aegon_robots.sequential import SequentialTest, scene_difference, shuffled_order
 from aegon_robots.session import OperatorSession
 from aegon_robots.spaces import (
     ABSOLUTE_CONTROL_MODES,
@@ -152,6 +153,7 @@ __all__ = [
     "SceneResult",
     "Score",
     "Scorer",
+    "SequentialTest",
     "StateField",
     "StateSpec",
     "StepResult",
@@ -186,10 +188,12 @@ __all__ = [
     "registered",
     "rescore",
     "resolve",
+    "scene_difference",
     "scenes_needed",
     "scenes_to_reach",
     "scorer",
     "scores_by_scene",
+    "shuffled_order",
     "sink",
     "success_at_end",
     "task",
