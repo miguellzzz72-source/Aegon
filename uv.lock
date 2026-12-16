@@ -695,7 +695,7 @@ provides-extras = ["dev"]
 
 [[package]]
 name = "aegon-robots-gate"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "plugins/aegon-robots-gate" }
 dependencies = [
     { name = "aegon-robots" },
