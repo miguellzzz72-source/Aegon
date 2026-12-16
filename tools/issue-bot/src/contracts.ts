@@ -6,7 +6,7 @@ export const MODEL = "gpt-6-astra";
 export function linksIssue(body: string, number: number): boolean {
   return [
     ...body.matchAll(
-      /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+(?:https:\/\/github\.com\/Aegon\/aegon-robots\/issues\/|#)(\d+)\b/gi,
+      /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+(?:https:\/\/github\.com\/miguellzzz72-source\/Aegon\/issues\/|#)(\d+)\b/gi,
     ),
   ].some((match) => Number(match[1]) === number);
 }
