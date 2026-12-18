@@ -314,6 +314,38 @@ jobs:
           uv run --no-sync python -m pytest plugins/aegon-robots-ros/tests -q
           --cov=aegon_robots_ros --cov-report=term-missing --cov-fail-under=0
 
+  # The RDK adapter needs no robot or aegon-server: reflection and unary RPCs
+  # are exercised with an injected descriptor pool and a fake channel.
+  plugin-rdk:
+    name: plugin · rdk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            **/pyproject.toml
+            **/uv.lock
+      - name: Sync workspace (core + plugins, dev extras)
+        run: uv sync --locked --python 3.11 --all-packages --extra dev
+      - name: Ruff (plugin, lint)
+        run: uv run --no-sync ruff check plugins/aegon-robots-rdk
+      - name: Ruff (plugin, format check)
+        run: uv run --no-sync ruff format --check plugins/aegon-robots-rdk
+      - name: Mypy (plugin, strict)
+        run: >
+          uv run --no-sync mypy
+          --config-file plugins/aegon-robots-rdk/pyproject.toml
+          plugins/aegon-robots-rdk/src/aegon_robots_rdk
+      - name: Pytest (plugin, with coverage)
+        run: >
+          uv run --no-sync python -m pytest plugins/aegon-robots-rdk/tests -q
+          --cov=aegon_robots_rdk --cov-report=term-missing --cov-fail-under=0
+
   # The agent plugin's suite needs no LLM: httpx.MockTransport scripts the
   # OpenAI-compatible conversations, and the mock cubepick world stands in for
   # hardware — provider resolution, tool/motion synthesis, and the full

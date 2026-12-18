@@ -438,6 +438,7 @@ the compatibility check without extra configuration.
 | WidowX 250S | `widowx` | [aegon-robots-widowx](https://github.com/miguellzzz72-source/aegon-robots-widowx) | 7-D `eef_delta_pose` | `openvla`, `openpi` |
 | Seeed [reBot Arm B601-RS](https://github.com/Seeed-Projects/reBot-DevArm) | `b601` | [aegon-robots-b601](https://github.com/kyeshmz/aegon-robots-b601) | 7-D `joint_pos` (6 joints + gripper) | — |
 | Any ROS 1 or ROS 2 arm through rosbridge | `ros` | [aegon-robots-ros](plugins/aegon-robots-ros/) | `joint_pos`, width set by the joints you list | — |
+| Any machine running `aegon-server` | `rdk` | [aegon-robots-rdk](plugins/aegon-robots-rdk/) | `joint_pos`, width set by the joints you list | — |
 
 Trossen discontinued the WidowX 250S in July 2025. That adapter supports
 existing 250S rigs; the successor WidowX AI uses a different stack.
@@ -514,6 +515,9 @@ shipped from this repo as separate packages:
 - **[aegon-robots-ros](plugins/aegon-robots-ros/)**: run evals on ROS 1 or
   ROS 2 arms through rosbridge, with no ROS installation on the eval machine
   (`--embodiment ros`).
+- **[aegon-robots-rdk](plugins/aegon-robots-rdk/)**: drive a machine running
+  `aegon-server` through gRPC reflection, with no generated Python stubs
+  (`--embodiment rdk`).
 - **[aegon-robots-isaacsim](plugins/aegon-robots-isaacsim/)**: run evals
   against an [Isaac Lab](https://isaac-sim.github.io/IsaacLab/) simulation
   (`--embodiment isaacsim`).

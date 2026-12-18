@@ -98,12 +98,15 @@ class instead of comparing names.
 
 ## First-party plugins
 
-Six plugins ship from the Aegon Robots repository as separate packages, covering policies,
+Eight plugins ship from the Aegon Robots repository as separate packages, covering policies,
 embodiments, and attended operator input:
 
 - [`aegon-robots-ros`](https://github.com/miguellzzz72-source/Aegon/tree/main/plugins/aegon-robots-ros):
   run evals on ROS 1 or ROS 2 arms through rosbridge, with no ROS installation
   on the eval machine (`--embodiment ros`).
+- [`aegon-robots-rdk`](https://github.com/miguellzzz72-source/Aegon/tree/main/plugins/aegon-robots-rdk):
+  drive a machine running `aegon-server` through gRPC reflection, with no
+  generated Python stubs (`--embodiment rdk`).
 - [`aegon-robots-isaacsim`](https://github.com/miguellzzz72-source/Aegon/tree/main/plugins/aegon-robots-isaacsim):
   run evals against an [Isaac Lab](https://isaac-sim.github.io/IsaacLab/)
   simulation (`--embodiment isaacsim`).
