@@ -8,6 +8,19 @@ we trust that answer?
 aegon-robots-gate check baseline.json candidate.json --config gate.toml
 ```
 
+## Five-minute demo
+
+```bash
+aegon-robots-gate demo
+```
+
+The demo writes `gate.toml` and four synthetic eval logs into `gate-demo/`,
+then runs the real `check` command against them. It proves the public contract
+end to end: `NOT_WORSE` exits `0`, `REGRESSED` exits `1`, `NOT_COMPARABLE`
+exits `2`, and `INCONCLUSIVE` exits `3`. Every generated log is a real
+schema-v3 `EvalLog`, so you can inspect the report or rerun `check` by hand
+afterward.
+
 ## Why a margin and not a p-value
 
 "No significant difference" does not mean "no regression". A small experiment

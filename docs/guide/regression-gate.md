@@ -7,6 +7,26 @@ block a merge.
 
 Everything here reads logs. Nothing rewrites them.
 
+## Five-minute demo
+
+```bash
+uv run aegon-robots-gate demo
+```
+
+The demo writes `gate.toml` and real schema-v3 logs into `gate-demo/`, then
+runs `check` against four pairs. It prints one line per verdict and returns `0`
+only when all four match:
+
+| Scenario | Verdict | Exit code |
+| --- | --- | --- |
+| same policy | `NOT_WORSE` | 0 |
+| regressed policy | `REGRESSED` | 1 |
+| different task | `NOT_COMPARABLE` | 2 |
+| too few scenes | `INCONCLUSIVE` | 3 |
+
+Use `--out DIR` to choose where the artifacts go and `--json` for a
+machine-readable summary.
+
 ## Why a margin, not a p-value
 
 "No significant difference" does not mean "no regression". A small experiment

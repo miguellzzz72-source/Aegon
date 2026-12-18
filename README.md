@@ -40,6 +40,33 @@ you know [Inspect AI](https://inspect.aisi.org.uk/), this is the same idea for
 robotics: a small set of composable primitives, an immutable record of every
 run, and tooling that reads those records instead of rewriting them.
 
+## Aegon Gate: CI/CD for Physical AI
+
+The evaluation harness produces the evidence. **Aegon Gate** turns it into a
+merge or deploy decision: did the policy get worse, where, and can we trust
+that answer?
+
+- [`check`](plugins/aegon-robots-gate/) compares a candidate log with a
+  baseline, applies the margin the team fixed before the run, and exits `0`
+  (`NOT_WORSE`), `1` (`REGRESSED`), `2` (`NOT_COMPARABLE`) or `3`
+  (`INCONCLUSIVE`).
+- [`plan`](plugins/aegon-robots-gate/) sizes the experiment from an A/A pilot
+  and refuses to gate on a rig that cannot tell a policy from itself.
+- [`cases` and `regressions`](plugins/aegon-robots-gate/) turn real failures
+  into a versioned regression suite that runs on every change.
+- [`sequential`](plugins/aegon-robots-gate/) stops as soon as the evidence
+  settles when scenes are expensive.
+
+Try the five-minute demo:
+
+```bash
+uv run aegon-robots-gate demo
+```
+
+It writes real schema-v3 logs, runs the gate against four scenarios, and
+proves all four verdicts and CI exit codes end to end. See the
+[regression gate guide](docs/guide/regression-gate.md) for the full workflow.
+
 ## Built for the entire evaluation lifecycle
 
 - **Evaluate any compatible policy:** LLMs, vision-language-action models, and custom controllers behind one policy

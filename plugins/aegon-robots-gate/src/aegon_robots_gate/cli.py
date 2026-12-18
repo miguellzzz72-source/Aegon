@@ -19,6 +19,7 @@ from aegon_robots_gate.adapter import RunLog
 from aegon_robots_gate.comparability import compare_runs
 from aegon_robots_gate.config import GateConfig, check_rules, load_config
 from aegon_robots_gate.decide import INCONCLUSIVE, Verdict, decide, exit_code
+from aegon_robots_gate.demo import run_demo
 from aegon_robots_gate.groups import compare as compare_groups
 from aegon_robots_gate.groups import render_table as render_groups
 from aegon_robots_gate.history import build_history, find_logs, render_table, write_jsonl
@@ -328,6 +329,14 @@ def build_parser() -> argparse.ArgumentParser:
     plan.add_argument("--seed", type=int, default=0, help="bootstrap seed")
     plan.add_argument("--json", action="store_true", help="print the plan as JSON")
 
+    demo = sub.add_parser("demo", help="run a self-contained regression-gate demo")
+    demo.add_argument(
+        "--out",
+        default="gate-demo",
+        help="directory for the generated configs and logs (default: gate-demo)",
+    )
+    demo.add_argument("--json", action="store_true", help="print the demo results as JSON")
+
     add_sequential_parser(sub)
     return parser
 
@@ -353,6 +362,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _cmd_regressions(args)
         if args.command == "sequential":
             return run_sequential(args)
+        if args.command == "demo":
+            return run_demo(Path(args.out), as_json=args.json)
         return _cmd_plan(args)
     except ConfigError as exc:
         print(f"error: {exc}", file=sys.stderr)
