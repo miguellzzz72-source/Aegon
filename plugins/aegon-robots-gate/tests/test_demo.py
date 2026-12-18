@@ -1,4 +1,4 @@
-"""The demo is the product's five-minute smoke test, so pin its contract."""
+"""The demo is the product's end-to-end smoke test, so pin its contract."""
 
 from __future__ import annotations
 

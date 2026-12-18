@@ -7,7 +7,7 @@ block a merge.
 
 Everything here reads logs. Nothing rewrites them.
 
-## Five-minute demo
+## End-to-end demo
 
 ```bash
 uv run aegon-robots-gate demo

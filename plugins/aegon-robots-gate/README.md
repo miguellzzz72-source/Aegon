@@ -8,7 +8,7 @@ we trust that answer?
 aegon-robots-gate check baseline.json candidate.json --config gate.toml
 ```
 
-## Five-minute demo
+## End-to-end demo
 
 ```bash
 aegon-robots-gate demo

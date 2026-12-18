@@ -57,7 +57,7 @@ that answer?
 - [`sequential`](plugins/aegon-robots-gate/) stops as soon as the evidence
   settles when scenes are expensive.
 
-Try the five-minute demo:
+Try the end-to-end demo:
 
 ```bash
 uv run aegon-robots-gate demo
