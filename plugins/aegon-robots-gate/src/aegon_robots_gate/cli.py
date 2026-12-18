@@ -41,6 +41,7 @@ from aegon_robots_gate.regressions import (
     render_table as render_cases,
 )
 from aegon_robots_gate.report import build_report, write_markdown
+from aegon_robots_gate.scaffold import run_init
 from aegon_robots_gate.sequential_cli import add_sequential_parser, run_sequential
 
 
@@ -329,6 +330,24 @@ def build_parser() -> argparse.ArgumentParser:
     plan.add_argument("--seed", type=int, default=0, help="bootstrap seed")
     plan.add_argument("--json", action="store_true", help="print the plan as JSON")
 
+    init = sub.add_parser("init", help="write a starter gate.toml and GitHub workflow")
+    init.add_argument("--dir", default=".", help="repository root to write into (default: .)")
+    init.add_argument(
+        "--rubric",
+        action="append",
+        default=None,
+        help="rubric to gate; repeatable (default: success)",
+    )
+    init.add_argument("--margin", type=float, default=0.10, help="largest accepted drop")
+    init.add_argument("--min-scenes", type=int, default=30, help="minimum paired scenes")
+    init.add_argument(
+        "--ci",
+        choices=("github", "none"),
+        default="github",
+        help="CI template to write (default: github)",
+    )
+    init.add_argument("--force", action="store_true", help="overwrite existing files")
+
     demo = sub.add_parser("demo", help="run a self-contained regression-gate demo")
     demo.add_argument(
         "--out",
@@ -362,6 +381,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _cmd_regressions(args)
         if args.command == "sequential":
             return run_sequential(args)
+        if args.command == "init":
+            return run_init(
+                Path(args.dir),
+                force=args.force,
+                rubrics=tuple(args.rubric or ("success",)),
+                margin=args.margin,
+                min_scenes=args.min_scenes,
+                ci=args.ci,
+            )
         if args.command == "demo":
             return run_demo(Path(args.out), as_json=args.json)
         return _cmd_plan(args)

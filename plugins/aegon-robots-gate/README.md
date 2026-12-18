@@ -21,6 +21,18 @@ exits `2`, and `INCONCLUSIVE` exits `3`. Every generated log is a real
 schema-v3 `EvalLog`, so you can inspect the report or rerun `check` by hand
 afterward.
 
+## Start a repository
+
+```bash
+aegon-robots-gate init --dir .
+```
+
+`init` writes a validated `gate.toml` and a GitHub Actions workflow that runs
+`check`, appends the Markdown report to `$GITHUB_STEP_SUMMARY`, and preserves
+the exit code so a regression fails the job. Use `--rubric` (repeatable),
+`--margin`, and `--min-scenes` to set the contract; `--ci none` writes only the
+config. Existing files are never overwritten unless you pass `--force`.
+
 ## Why a margin and not a p-value
 
 "No significant difference" does not mean "no regression". A small experiment

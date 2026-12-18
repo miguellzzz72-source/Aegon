@@ -27,6 +27,17 @@ only when all four match:
 Use `--out DIR` to choose where the artifacts go and `--json` for a
 machine-readable summary.
 
+## Start a repository
+
+```bash
+uv run aegon-robots-gate init --dir .
+```
+
+This writes `gate.toml` and `.github/workflows/gate.yml`. The workflow runs
+`check`, writes the report to the job summary, and exits with the gate's own
+code. `--rubric` is repeatable; `--margin`, `--min-scenes`, `--ci none`, and
+`--force` cover the common setup cases.
+
 ## Why a margin, not a p-value
 
 "No significant difference" does not mean "no regression". A small experiment

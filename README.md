@@ -64,7 +64,9 @@ uv run aegon-robots-gate demo
 ```
 
 It writes real schema-v3 logs, runs the gate against four scenarios, and
-proves all four verdicts and CI exit codes end to end. See the
+proves all four verdicts and CI exit codes end to end. To start a repository
+with a validated `gate.toml` and a GitHub Actions workflow, run
+`uv run aegon-robots-gate init --dir .`. See the
 [regression gate guide](docs/guide/regression-gate.md) for the full workflow.
 
 ## Built for the entire evaluation lifecycle
